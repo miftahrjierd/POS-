@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-06b-keuangan-bulanan" transform="translate(0, 0)">
+    <rect id="bg-06b-keuangan-bulanan" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="06b-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="06b-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="06b-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="06b-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="06b-4-Title" x="18" y="61" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Keuangan</text>
+    <rect id="06b-5-PillPengaturan" x="256" y="40" width="118" height="36" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06b-6-LabelPengaturan" x="315" y="62" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Pengaturan</text>
+    <rect id="06b-7-PerBg" x="16" y="88" width="358" height="40" rx="11" fill="#EFE6DA"/>
+    <text id="06b-8-Per1" x="77" y="112" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Hari Ini</text>
+    <text id="06b-9-Per2" x="195" y="112" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">7 Hari</text>
+    <rect id="06b-10-PerAct" x="256" y="92" width="114" height="32" rx="8" fill="#14110F"/>
+    <text id="06b-11-Per3" x="313" y="112" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Bulan Ini</text>
+    <rect id="06b-12-HeroMon" x="16" y="140" width="358" height="152" rx="16" fill="#181411"/>
+    <text id="06b-13-HMSub" x="30" y="165" fill="#D6CAC0" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Nov 2026 · 24 Hari Buka (Simulasi)</text>
+    <rect id="06b-14-Pill11vsOkt" x="260" y="150" width="100" height="24" rx="6" fill="#23382D"/>
+    <text id="06b-15-Label11vsOkt" x="310" y="165" fill="#8AE0B0" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">+11% vs Okt</text>
+    <text id="06b-16-HMOmzet" x="30" y="206" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start">Rp 11.420.000</text>
+    <rect id="06b-17-HMBox1" x="30" y="224" width="160" height="54" rx="10" fill="#2B2420"/>
+    <text id="06b-18-HMB1L" x="40" y="242" fill="#D6CAC0" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Total Belanja</text>
+    <text id="06b-19-HMB1V" x="40" y="264" fill="#FFB894" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Rp 4.380.000</text>
+    <rect id="06b-20-HMBox2" x="198" y="224" width="162" height="54" rx="10" fill="#23382D"/>
+    <text id="06b-21-HMB2L" x="208" y="242" fill="#A8E8C4" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Untung Bersih</text>
+    <text id="06b-22-HMB2V" x="208" y="264" fill="#8AE0B0" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">+Rp 7.040.000</text>
+    <rect id="06b-23-CostCard" x="16" y="304" width="358" height="144" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06b-24-CTitle" x="28" y="332" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Rincian Belanja (3 Pos)</text>
+    <rect id="06b-25-PillCatat" x="270" y="314" width="92" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="06b-26-LabelCatat" x="316" y="329" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">+ Catat</text>
+    <text id="06b-27-CR1-0" x="28" y="360" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Bahan Produksi (Siomay &amp; Bumbu)</text>
+    <text id="06b-28-CR2-0" x="362" y="360" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Rp 3.670.000</text>
+    <rect id="06b-29-CRDiv-0" x="28" y="371" width="334" height="1" fill="#EFE6DA"/>
+    <text id="06b-30-CR1-1" x="28" y="392" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Stok Awet (Kecap, Saos, Plastik)</text>
+    <text id="06b-31-CR2-1" x="362" y="392" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Rp 370.000</text>
+    <rect id="06b-32-CRDiv-1" x="28" y="403" width="334" height="1" fill="#EFE6DA"/>
+    <text id="06b-33-CR1-2" x="28" y="424" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Operasional (Gas, Bensin, Dll)</text>
+    <text id="06b-34-CR2-2" x="362" y="424" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Rp 340.000</text>
+    <rect id="06b-35-ChartCard" x="16" y="460" width="358" height="164" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06b-36-ChartQ" x="28" y="488" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Hari Paling Ramai (Sabtu &amp; Minggu)</text>
+    <rect id="06b-37-Bar-Sen" x="34" y="546" width="32" height="36" rx="6" fill="#C9B59E"/>
+    <text id="06b-38-BarLbl-Sen" x="50" y="600" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sen</text>
+    <rect id="06b-39-Bar-Sel" x="81" y="551" width="32" height="31" rx="6" fill="#C9B59E"/>
+    <text id="06b-40-BarLbl-Sel" x="97" y="600" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sel</text>
+    <rect id="06b-41-Bar-Rab" x="128" y="544" width="32" height="38" rx="6" fill="#C9B59E"/>
+    <text id="06b-42-BarLbl-Rab" x="144" y="600" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Rab</text>
+    <rect id="06b-43-Bar-Kam" x="175" y="541" width="32" height="41" rx="6" fill="#C9B59E"/>
+    <text id="06b-44-BarLbl-Kam" x="191" y="600" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Kam</text>
+    <rect id="06b-45-Bar-Jum" x="222" y="536" width="32" height="46" rx="6" fill="#C9B59E"/>
+    <text id="06b-46-BarLbl-Jum" x="238" y="600" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Jum</text>
+    <rect id="06b-47-Bar-Sab" x="269" y="520" width="32" height="62" rx="6" fill="#B44C1E"/>
+    <text id="06b-48-BarLbl-Sab" x="285" y="600" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sab</text>
+    <rect id="06b-49-Bar-Min" x="316" y="515" width="32" height="67" rx="6" fill="#B44C1E"/>
+    <text id="06b-50-BarLbl-Min" x="332" y="600" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Min</text>
+    <rect id="06b-51-BumbuBox" x="16" y="636" width="174" height="118" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06b-52-BBTitle" x="28" y="661" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">Bumbu Kacang</text>
+    <text id="06b-53-BBVal" x="28" y="694" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">68,4 Liter</text>
+    <text id="06b-54-BBSub" x="28" y="719" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">~114 botol besar</text>
+    <rect id="06b-55-TopBox" x="198" y="636" width="176" height="118" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06b-56-TBTitle" x="210" y="661" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">Paling Laris</text>
+    <text id="06b-57-TBVal" x="210" y="693" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Siomay</text>
+    <text id="06b-58-TBSub" x="210" y="719" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">2.180 biji · Susut -18</text>
+    <rect id="06b-59-BottomNavBg" x="0" y="768" width="390" height="76" fill="#FFFFFF"/>
+    <rect id="06b-60-BottomNavBorder" x="0" y="768" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="06b-61-InactiveIcon-Kasir" x="38" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="06b-62-TabLabel-Kasir" x="48.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Kasir</text>
+    <rect id="06b-63-InactiveIcon-Stok" x="135" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="06b-64-TabLabel-Stok" x="145.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Stok</text>
+    <rect id="06b-65-InactiveIcon-Riwayat" x="232" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="06b-66-TabLabel-Riwayat" x="242.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Riwayat</text>
+    <rect id="06b-67-ActiveIndicator-Keuangan" x="307" y="769" width="65" height="4" rx="2" fill="#B44C1E"/>
+    <rect id="06b-68-ActiveDot-Keuangan" x="327" y="782" width="26" height="26" rx="8" fill="#FCE8DC"/>
+    <rect id="06b-69-ActiveCore-Keuangan" x="334" y="789" width="12" height="12" rx="3" fill="#B44C1E"/>
+    <text id="06b-70-TabLabel-Keuangan" x="339.5" y="826" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Keuangan</text>
+  </g>
+</svg>

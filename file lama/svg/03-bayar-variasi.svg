@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-03-bayar-variasi" transform="translate(0, 0)">
+    <rect id="bg-03-bayar-variasi" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="03-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="03-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="03-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="03-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="03-4-BackLink" x="16" y="59" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">&lt; Kembali</text>
+    <text id="03-5-PageTitle" x="102" y="61" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Bayar Pesanan</text>
+    <rect id="03-6-ChannelBg" x="248" y="40" width="126" height="34" rx="9" fill="#EFE6DA"/>
+    <rect id="03-7-ChanWalkIn" x="251" y="43" width="72" height="28" rx="7" fill="#FFFFFF"/>
+    <text id="03-8-ChanWalkInT" x="287" y="60" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Langsung</text>
+    <text id="03-9-ChanWaT" x="348" y="60" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">WA</text>
+    <rect id="03-10-OrderCard" x="16" y="86" width="358" height="112" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="03-11-OrdLine1" x="28" y="111" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">3x Siomay · 2x Tahu Putih · 1x Kentang</text>
+    <text id="03-12-SubLbl" x="28" y="136" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Subtotal Rp 12.500</text>
+    <rect id="03-13-PillBulatkan-Rp500" x="212" y="120" width="150" height="28" rx="7" fill="#FCE8DC" stroke="#B44C1E" stroke-width="1"/>
+    <text id="03-14-LabelBulatkan-Rp500" x="287" y="138" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bulatkan -Rp 500</text>
+    <text id="03-15-TotLbl" x="28" y="177" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Total Bayar</text>
+    <text id="03-16-TotVal" x="362" y="180" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="end">Rp 12.000</text>
+    <text id="03-17-VarTitle1" x="18" y="225" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Bungkus &amp; Pedas</text>
+    <rect id="03-18-PillMakanSini" x="16" y="238" width="86" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-19-LabelMakanSini" x="59" y="261" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Makan Sini</text>
+    <rect id="03-20-PillBungkusCampur" x="108" y="238" width="114" height="38" rx="9" fill="#B44C1E"/>
+    <text id="03-21-LabelBungkusCampur" x="165" y="261" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bungkus Campur</text>
+    <rect id="03-22-PillBungkusPisah" x="228" y="238" width="92" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-23-LabelBungkusPisah" x="274" y="261" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bungkus Pisah</text>
+    <rect id="03-24-PillAntar" x="326" y="238" width="48" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-25-LabelAntar" x="350" y="261" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Antar</text>
+    <rect id="03-26-PillTidakPedas" x="16" y="284" width="92" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-27-LabelTidakPedas" x="62" y="307" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tidak Pedas</text>
+    <rect id="03-28-PillSedang" x="114" y="284" width="70" height="38" rx="9" fill="#B44C1E"/>
+    <text id="03-29-LabelSedang" x="149" y="307" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sedang</text>
+    <rect id="03-30-PillPedas" x="190" y="284" width="62" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-31-LabelPedas" x="221" y="307" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Pedas</text>
+    <rect id="03-32-PillTanpaKecap" x="258" y="284" width="116" height="38" rx="9" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-33-LabelTanpaKecap" x="316" y="307" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tanpa Kecap</text>
+    <rect id="03-34-PayCard" x="16" y="340" width="358" height="280" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="03-35-PayTabBg" x="28" y="354" width="334" height="44" rx="10" fill="#EFE6DA"/>
+    <rect id="03-36-PayTabTunai" x="32" y="358" width="162" height="36" rx="8" fill="#14110F"/>
+    <text id="03-37-PayTabTunaiT" x="113" y="380" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Tunai</text>
+    <text id="03-38-PayTabQrisT" x="277" y="380" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">QRIS</text>
+    <rect id="03-39-PillUangPas" x="28" y="410" width="79" height="44" rx="9" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1"/>
+    <text id="03-40-LabelUangPas" x="67.5" y="436" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Uang Pas</text>
+    <rect id="03-41-Pill15000" x="113" y="410" width="79" height="44" rx="9" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1"/>
+    <text id="03-42-Label15000" x="152.5" y="436" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">15.000</text>
+    <rect id="03-43-Pill20000" x="198" y="410" width="79" height="44" rx="9" fill="#FCE8DC" stroke="#B44C1E" stroke-width="2"/>
+    <text id="03-44-Label20000" x="237.5" y="436" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">20.000</text>
+    <rect id="03-45-Pill50000" x="283" y="410" width="79" height="44" rx="9" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1"/>
+    <text id="03-46-Label50000" x="322.5" y="436" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">50.000</text>
+    <text id="03-47-CashInLbl" x="28" y="478" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Uang Diterima</text>
+    <rect id="03-48-CashInBox" x="28" y="486" width="334" height="46" rx="10" fill="#EFE6DA"/>
+    <text id="03-49-CashInVal" x="40" y="517" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Rp 20.000</text>
+    <rect id="03-50-ChangeBox" x="28" y="544" width="334" height="64" rx="10" fill="#E2F3E9" stroke="#176B40" stroke-width="1.5"/>
+    <text id="03-51-ChangeLbl" x="42" y="566" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Kembalian</text>
+    <text id="03-52-ChangeVal" x="42" y="596" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Rp 8.000</text>
+    <rect id="03-53-NoteInput" x="16" y="634" width="358" height="52" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="03-54-NotePh" x="28" y="663" fill="#6D6158" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start">Nama / catatan (opsional untuk WA)...</text>
+    <rect id="03-55-PayFooter" x="0" y="704" width="390" height="140" fill="#FFFFFF"/>
+    <rect id="03-56-PayFooterBorder" x="0" y="704" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="03-57-BtnPayDone" x="16" y="718" width="358" height="56" rx="12" fill="#B44C1E"/>
+    <text id="03-58-BtnPayDoneT" x="195" y="751" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Selesaikan Bayar · Rp 12.000</text>
+    <rect id="03-59-BtnPendingWa" x="16" y="782" width="358" height="48" rx="10" fill="#FDEFC9" stroke="#8A4F00" stroke-width="1.5"/>
+    <text id="03-60-BtnPendingWaT" x="195" y="810" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Simpan Pending WA (Bayar Nanti)</text>
+  </g>
+</svg>

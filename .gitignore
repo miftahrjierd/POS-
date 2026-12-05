@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target
+Cargo.lock
+
+# Node & frontend builds
+node_modules/
+dist/
+.vite/
+
+# Local SQLite databases & backups
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+*.apk
+*.idsig

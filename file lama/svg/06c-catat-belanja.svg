@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-06c-catat-belanja" transform="translate(0, 0)">
+    <rect id="bg-06c-catat-belanja" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="06c-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="06c-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="06c-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="06c-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="06c-4-BackLink" x="16" y="59" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">&lt; Keuangan</text>
+    <text id="06c-5-PageTitle" x="118" y="63" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Catat Belanja</text>
+    <rect id="06c-6-Step1Card" x="16" y="92" width="358" height="132" rx="16" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06c-7-S1Lbl" x="28" y="120" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1. Berapa total belanjanya?</text>
+    <rect id="06c-8-AmtBox" x="28" y="132" width="334" height="52" rx="10" fill="#EFE6DA"/>
+    <text id="06c-9-AmtVal" x="40" y="167" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Rp 340.000</text>
+    <rect id="06c-10-Pill50rb" x="28" y="192" width="106" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="06c-11-Label50rb" x="81" y="208" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">+ 50 rb</text>
+    <rect id="06c-12-Pill100rb" x="142" y="192" width="106" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="06c-13-Label100rb" x="195" y="208" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">+ 100 rb</text>
+    <rect id="06c-14-Pill200rb" x="256" y="192" width="106" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="06c-15-Label200rb" x="309" y="208" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">+ 200 rb</text>
+    <text id="06c-16-S2Lbl" x="18" y="258" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2. Belanja untuk apa?</text>
+    <rect id="06c-17-TypeProd" x="16" y="272" width="358" height="74" rx="14" fill="#FFF5EE" stroke="#B44C1E" stroke-width="2.5"/>
+    <text id="06c-18-TP1" x="28" y="300" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Bahan Produksi</text>
+    <rect id="06c-19-PillDipilih" x="296" y="284" width="66" height="24" rx="6" fill="#B44C1E"/>
+    <text id="06c-20-LabelDipilih" x="329" y="299" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Dipilih</text>
+    <text id="06c-21-TP2" x="28" y="323" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Siomay, tahu, telur, &amp; bumbu kacang (kapan pun produksi)</text>
+    <rect id="06c-22-TypeAwet" x="16" y="356" width="358" height="70" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06c-23-TA1" x="28" y="384" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Stok Awet (&gt; 1 Bulan)</text>
+    <text id="06c-24-TA2" x="28" y="406" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Kecap, saos, &amp; plastik (tidak bikin kaget laba harian)</text>
+    <rect id="06c-25-TypeOps" x="16" y="436" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="06c-26-TO1" x="28" y="463" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Operasional</text>
+    <text id="06c-27-TO2" x="28" y="484" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Gas, bensin, jeruk limau, belanja dadakan</text>
+    <text id="06c-28-S3Lbl" x="18" y="536" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3. Pakai uang dari mana?</text>
+    <rect id="06c-29-SrcTabBg" x="16" y="550" width="358" height="48" rx="12" fill="#EFE6DA"/>
+    <rect id="06c-30-SrcOut" x="20" y="554" width="174" height="40" rx="9" fill="#14110F"/>
+    <text id="06c-31-SrcOutT" x="107" y="578" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Luar Laci (Pribadi)</text>
+    <text id="06c-32-SrcInT" x="283" y="578" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Kas Laci Jualan</text>
+    <rect id="06c-33-DescCard" x="16" y="614" width="358" height="56" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="06c-34-DescVal" x="28" y="645" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start">Catatan: Ikan 3kg, tepung, tahu, telur</text>
+    <rect id="06c-35-ExpFooter" x="0" y="754" width="390" height="90" fill="#FFFFFF"/>
+    <rect id="06c-36-ExpFooterBorder" x="0" y="754" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="06c-37-BtnSaveExp" x="16" y="770" width="358" height="56" rx="12" fill="#B44C1E"/>
+    <text id="06c-38-BtnSaveExpT" x="195" y="803" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Simpan Belanja · Rp 340.000</text>
+  </g>
+</svg>

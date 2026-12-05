@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-02a-kasir-siang" transform="translate(0, 0)">
+    <rect id="bg-02a-kasir-siang" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="02a-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="02a-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="02a-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="02a-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="02a-4-AppTitle" x="16" y="60" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Siomay Uhuy</text>
+    <rect id="02a-5-LiveDot" x="16" y="73" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="02a-6-SessionSub" x="29" y="80" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Buka · Rp 342 rb</text>
+    <rect id="02a-7-PillMalam" x="174" y="42" width="62" height="36" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-8-LabelMalam" x="205" y="64" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Malam</text>
+    <rect id="02a-9-PillWA1" x="242" y="42" width="68" height="36" rx="10" fill="#FDEFC9" stroke="#8A4F00" stroke-width="1.2"/>
+    <text id="02a-10-LabelWA1" x="276" y="64" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">WA (1)</text>
+    <rect id="02a-11-PillQRIS" x="316" y="42" width="58" height="36" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-12-LabelQRIS" x="345" y="64" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">QRIS</text>
+    <rect id="02a-13-Pill10rbCampur" x="16" y="100" width="114" height="38" rx="10" fill="#FCE8DC" stroke="#B44C1E" stroke-width="1.2"/>
+    <text id="02a-14-Label10rbCampur" x="73" y="123" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">10rb Campur</text>
+    <rect id="02a-15-Pill15rbCampur" x="138" y="100" width="114" height="38" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-16-Label15rbCampur" x="195" y="123" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">15rb Campur</text>
+    <rect id="02a-17-Pill20rbCampur" x="260" y="100" width="114" height="38" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-18-Label20rbCampur" x="317" y="123" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">20rb Campur</text>
+    <rect id="02a-19-ItemCard-Siomay" x="16" y="152" width="174" height="156" rx="16" fill="#FFF5EE" stroke="#B44C1E" stroke-width="2.5"/>
+    <rect id="02a-20-PillSisa64" x="28" y="164" width="74" height="25" rx="7" fill="#EFE6DA"/>
+    <text id="02a-21-LabelSisa64" x="65" y="180" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 64</text>
+    <rect id="02a-22-Pill3x" x="140" y="164" width="38" height="25" rx="7" fill="#B44C1E"/>
+    <text id="02a-23-Label3x" x="159" y="181" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3x</text>
+    <text id="02a-24-ItemName-Siomay" x="28" y="215" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Siomay</text>
+    <text id="02a-25-ItemPrice-Siomay" x="28" y="239" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 2.000</text>
+    <rect id="02a-26-BtnMinus-Siomay" x="28" y="253" width="48" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-27-BtnMinusT-Siomay" x="52" y="281" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">-</text>
+    <text id="02a-28-QtyCenter-Siomay" x="103" y="282" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">3</text>
+    <rect id="02a-29-BtnPlus-Siomay" x="130" y="253" width="48" height="44" rx="10" fill="#B44C1E"/>
+    <text id="02a-30-BtnPlusT-Siomay" x="154" y="281" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">+</text>
+    <rect id="02a-31-ItemCard-TahuPutih" x="200" y="152" width="174" height="156" rx="16" fill="#FFF5EE" stroke="#B44C1E" stroke-width="2.5"/>
+    <rect id="02a-32-PillSisa26" x="212" y="164" width="74" height="25" rx="7" fill="#EFE6DA"/>
+    <text id="02a-33-LabelSisa26" x="249" y="180" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 26</text>
+    <rect id="02a-34-Pill2x" x="324" y="164" width="38" height="25" rx="7" fill="#B44C1E"/>
+    <text id="02a-35-Label2x" x="343" y="181" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">2x</text>
+    <text id="02a-36-ItemName-TahuPutih" x="212" y="215" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Tahu Putih</text>
+    <text id="02a-37-ItemPrice-TahuPutih" x="212" y="239" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 2.000</text>
+    <rect id="02a-38-BtnMinus-TahuPutih" x="212" y="253" width="48" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-39-BtnMinusT-TahuPutih" x="236" y="281" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">-</text>
+    <text id="02a-40-QtyCenter-TahuPutih" x="287" y="282" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">2</text>
+    <rect id="02a-41-BtnPlus-TahuPutih" x="314" y="253" width="48" height="44" rx="10" fill="#B44C1E"/>
+    <text id="02a-42-BtnPlusT-TahuPutih" x="338" y="281" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">+</text>
+    <rect id="02a-43-ItemCard-TahuCoklat" x="16" y="320" width="174" height="156" rx="16" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="02a-44-PillSisa19" x="28" y="332" width="74" height="25" rx="7" fill="#EFE6DA"/>
+    <text id="02a-45-LabelSisa19" x="65" y="348" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 19</text>
+    <text id="02a-46-ItemName-TahuCoklat" x="28" y="383" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Tahu Coklat</text>
+    <text id="02a-47-ItemPrice-TahuCoklat" x="28" y="407" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 2.000</text>
+    <rect id="02a-48-BtnTapAdd-TahuCoklat" x="28" y="421" width="150" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-49-BtnTapAddT-TahuCoklat" x="103" y="447" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">+ Tambah 1</text>
+    <rect id="02a-50-ItemCard-Kentang" x="200" y="320" width="174" height="156" rx="16" fill="#FFF5EE" stroke="#B44C1E" stroke-width="2.5"/>
+    <rect id="02a-51-PillSisa14" x="212" y="332" width="74" height="25" rx="7" fill="#EFE6DA"/>
+    <text id="02a-52-LabelSisa14" x="249" y="348" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 14</text>
+    <rect id="02a-53-Pill1x" x="324" y="332" width="38" height="25" rx="7" fill="#B44C1E"/>
+    <text id="02a-54-Label1x" x="343" y="349" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">1x</text>
+    <text id="02a-55-ItemName-Kentang" x="212" y="383" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Kentang</text>
+    <text id="02a-56-ItemPrice-Kentang" x="212" y="407" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 2.500</text>
+    <rect id="02a-57-BtnMinus-Kentang" x="212" y="421" width="48" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-58-BtnMinusT-Kentang" x="236" y="449" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">-</text>
+    <text id="02a-59-QtyCenter-Kentang" x="287" y="450" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">1</text>
+    <rect id="02a-60-BtnPlus-Kentang" x="314" y="421" width="48" height="44" rx="10" fill="#B44C1E"/>
+    <text id="02a-61-BtnPlusT-Kentang" x="338" y="449" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">+</text>
+    <rect id="02a-62-ItemCard-Telur" x="16" y="488" width="174" height="156" rx="16" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="02a-63-PillSisa4" x="28" y="500" width="74" height="25" rx="7" fill="#FDEFC9" stroke="#8A4F00" stroke-width="1"/>
+    <text id="02a-64-LabelSisa4" x="65" y="516" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 4</text>
+    <text id="02a-65-ItemName-Telur" x="28" y="551" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Telur</text>
+    <text id="02a-66-ItemPrice-Telur" x="28" y="575" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 4.000</text>
+    <rect id="02a-67-BtnTapAdd-Telur" x="28" y="589" width="150" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-68-BtnTapAddT-Telur" x="103" y="615" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">+ Tambah 1</text>
+    <rect id="02a-69-ItemCard-KolPare" x="200" y="488" width="174" height="156" rx="16" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="02a-70-PillSisa21" x="212" y="500" width="74" height="25" rx="7" fill="#EFE6DA"/>
+    <text id="02a-71-LabelSisa21" x="249" y="516" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Sisa 21</text>
+    <text id="02a-72-ItemName-KolPare" x="212" y="551" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Kol / Pare</text>
+    <text id="02a-73-ItemPrice-KolPare" x="212" y="575" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Rp 2.000</text>
+    <rect id="02a-74-BtnTapAdd-KolPare" x="212" y="589" width="150" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="02a-75-BtnTapAddT-KolPare" x="287" y="615" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">+ Tambah 1</text>
+    <rect id="02a-76-CartBar" x="16" y="668" width="358" height="88" rx="16" fill="#181411"/>
+    <text id="02a-77-CartSub" x="28" y="693" fill="#D6CAC0" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">6 biji · Siomay 3, Tahu 2, Ktg 1</text>
+    <text id="02a-78-CartTotal" x="28" y="729" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Rp 12.500</text>
+    <rect id="02a-79-PillHapus" x="184" y="712" width="46" height="26" rx="7" fill="#382E29"/>
+    <text id="02a-80-LabelHapus" x="207" y="728" fill="#F2B8B5" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Hapus</text>
+    <rect id="02a-81-CartCta" x="240" y="686" width="122" height="52" rx="12" fill="#B44C1E"/>
+    <text id="02a-82-CartCtaLbl" x="301" y="717" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">BAYAR</text>
+    <rect id="02a-83-BottomNavBg" x="0" y="768" width="390" height="76" fill="#FFFFFF"/>
+    <rect id="02a-84-BottomNavBorder" x="0" y="768" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="02a-85-ActiveIndicator-Kasir" x="16" y="769" width="65" height="4" rx="2" fill="#B44C1E"/>
+    <rect id="02a-86-ActiveDot-Kasir" x="36" y="782" width="26" height="26" rx="8" fill="#FCE8DC"/>
+    <rect id="02a-87-ActiveCore-Kasir" x="43" y="789" width="12" height="12" rx="3" fill="#B44C1E"/>
+    <text id="02a-88-TabLabel-Kasir" x="48.5" y="826" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Kasir</text>
+    <rect id="02a-89-InactiveIcon-Stok" x="135" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="02a-90-TabLabel-Stok" x="145.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Stok</text>
+    <rect id="02a-91-InactiveIcon-Riwayat" x="232" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="02a-92-TabLabel-Riwayat" x="242.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Riwayat</text>
+    <rect id="02a-93-InactiveIcon-Keuangan" x="329" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="02a-94-TabLabel-Keuangan" x="339.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Keuangan</text>
+  </g>
+</svg>

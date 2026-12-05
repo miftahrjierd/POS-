@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-07-pengaturan-database" transform="translate(0, 0)">
+    <rect id="bg-07-pengaturan-database" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="07-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="07-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="07-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="07-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="07-4-BackLink" x="16" y="59" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">&lt; Keuangan</text>
+    <text id="07-5-Title" x="118" y="62" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Pengaturan &amp; DB</text>
+    <rect id="07-6-WarnBackup" x="16" y="86" width="358" height="56" rx="12" fill="#FDEFC9" stroke="#8A4F00" stroke-width="1.5"/>
+    <text id="07-7-WarnB1" x="28" y="107" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Pengingat Mingguan: Waktunya Backup</text>
+    <text id="07-8-WarnB2" x="28" y="126" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Sudah 7 hari belum simpan cadangan database .db.</text>
+    <rect id="07-9-MasterCard" x="16" y="156" width="358" height="236" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="07-10-MCTitle" x="28" y="184" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Atur Usaha Siomay Uhuy</text>
+    <text id="07-11-MR1-0" x="28" y="215" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Menu, Harga &amp; HPP</text>
+    <text id="07-12-MR2-0" x="28" y="233" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">6 item · ubah harga kapan saja</text>
+    <text id="07-13-MRGo-0" x="362" y="222" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Atur &gt;</text>
+    <rect id="07-14-MRDiv-0" x="28" y="242" width="334" height="1" fill="#EFE6DA"/>
+    <text id="07-15-MR1-1" x="28" y="261" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Preset 10rb / 15rb / 20rb</text>
+    <text id="07-16-MR2-1" x="28" y="279" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Atur isi porsi campur default</text>
+    <text id="07-17-MRGo-1" x="362" y="268" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Atur &gt;</text>
+    <rect id="07-18-MRDiv-1" x="28" y="288" width="334" height="1" fill="#EFE6DA"/>
+    <text id="07-19-MR1-2" x="28" y="307" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Ukuran Botol Bumbu (ml)</text>
+    <text id="07-20-MR2-2" x="28" y="325" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Besar/kecil ml, kecap &amp; saos</text>
+    <text id="07-21-MRGo-2" x="362" y="314" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Atur &gt;</text>
+    <rect id="07-22-MRDiv-2" x="28" y="334" width="334" height="1" fill="#EFE6DA"/>
+    <text id="07-23-MR1-3" x="28" y="353" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Logo &amp; Gambar QRIS</text>
+    <text id="07-24-MR2-3" x="28" y="371" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Siap pasang desain Siomay Uhuy</text>
+    <text id="07-25-MRGo-3" x="362" y="360" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Atur &gt;</text>
+    <rect id="07-26-DbCard" x="16" y="406" width="358" height="272" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="07-27-DbTitle" x="28" y="434" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Database Lokal (di HP)</text>
+    <rect id="07-28-PillOfflineAman" x="268" y="417" width="94" height="24" rx="6" fill="#E2F3E9"/>
+    <text id="07-29-LabelOfflineAman" x="315" y="432" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Offline Aman</text>
+    <rect id="07-30-DbStats" x="28" y="452" width="334" height="54" rx="10" fill="#EFE6DA"/>
+    <text id="07-31-DbFile" x="38" y="473" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">siomay_uhuy.db · 1,4 MB · 412 trx</text>
+    <text id="07-32-DbLast" x="38" y="493" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Backup terakhir: 26 Nov 2026</text>
+    <rect id="07-33-BtnBackupNow" x="28" y="518" width="334" height="50" rx="10" fill="#B44C1E"/>
+    <text id="07-34-BtnBackupNowT" x="195" y="548" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Backup Database (.db) Sekarang</text>
+    <rect id="07-35-BtnRestore" x="28" y="578" width="162" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="07-36-BtnRestoreT" x="109" y="603" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Restore (.db)</text>
+    <rect id="07-37-BtnCsv" x="198" y="578" width="164" height="44" rx="10" fill="#EFE6DA" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="07-38-BtnCsvT" x="280" y="603" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Ekspor CSV</text>
+    <rect id="07-39-BtnClearTest" x="28" y="632" width="334" height="36" rx="9" fill="#FDE8E6" stroke="#B3261E" stroke-width="1"/>
+    <text id="07-40-BtnClearTestT" x="195" y="653" fill="#B3261E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bersihkan Data Uji Coba</text>
+    <rect id="07-41-SyncCard" x="16" y="692" width="358" height="64" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="07-42-SyncTitle" x="28" y="717" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Sinkronisasi Cloud Rust</text>
+    <rect id="07-43-PillTahap2" x="274" y="702" width="88" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="07-44-LabelTahap2" x="318" y="716" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Tahap 2</text>
+    <text id="07-45-SyncLine1" x="28" y="739" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Saat ini Mode Offline Mandiri di HP (Rp 0).</text>
+    <rect id="07-46-BottomNavBg" x="0" y="768" width="390" height="76" fill="#FFFFFF"/>
+    <rect id="07-47-BottomNavBorder" x="0" y="768" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="07-48-InactiveIcon-Kasir" x="38" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="07-49-TabLabel-Kasir" x="48.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Kasir</text>
+    <rect id="07-50-InactiveIcon-Stok" x="135" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="07-51-TabLabel-Stok" x="145.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Stok</text>
+    <rect id="07-52-InactiveIcon-Riwayat" x="232" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="07-53-TabLabel-Riwayat" x="242.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Riwayat</text>
+    <rect id="07-54-ActiveIndicator-Keuangan" x="307" y="769" width="65" height="4" rx="2" fill="#B44C1E"/>
+    <rect id="07-55-ActiveDot-Keuangan" x="327" y="782" width="26" height="26" rx="8" fill="#FCE8DC"/>
+    <rect id="07-56-ActiveCore-Keuangan" x="334" y="789" width="12" height="12" rx="3" fill="#B44C1E"/>
+    <text id="07-57-TabLabel-Keuangan" x="339.5" y="826" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Keuangan</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "siomay-uhuy-workspace",
+  "private": true,
+  "scripts": {
+    "tauri": "npm --prefix apps/kasir-tauri run tauri --",
+    "dev": "npm --prefix apps/kasir-tauri run tauri -- dev",
+    "build:web": "npm --prefix apps/kasir-tauri run build"
+  }
+}

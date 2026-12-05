@@ -1,0 +1,132 @@
+{
+  "$description": "Design Tokens DTCG untuk POS Siomay (siap impor ke Local Variables di FigCraft)",
+  "color": {
+    "surface": {
+      "canvas": {
+        "$type": "color",
+        "$value": "#FAF6F0",
+        "$description": "Latar utama krem hangat, ramah dibaca di bawah cahaya luar ruangan"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Permukaan kartu utama dengan kontras tinggi"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#F2EAE0",
+        "$description": "Permukaan sekunder untuk input, chip non-aktif, dan ringkasan"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#E4D9C8",
+        "$description": "Garis batas halus antar kartu dan elemen"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "#1F1A17",
+        "$description": "Teks utama dan nominal rupiah (kontras > 14:1 di atas putih)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#5E534B",
+        "$description": "Label sekunder dan keterangan (kontras > 6.5:1 di atas putih)"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#786C63",
+        "$description": "Metadata halus dan label tab non-aktif (kontras > 4.6:1)"
+      },
+      "onPrimary": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Teks putih di atas tombol utama"
+      }
+    },
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": "#B44C1E",
+        "$description": "Kacang Panggang / Terracotta: warna identitas utama untuk CTA dan elemen aktif"
+      },
+      "primarySoft": {
+        "$type": "color",
+        "$value": "#FCECE4",
+        "$description": "Latar lembut untuk sorotan item terpilih"
+      },
+      "primaryDark": {
+        "$type": "color",
+        "$value": "#8E3812",
+        "$description": "Keadaan ditekan (active/pressed) untuk tombol utama"
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": "#1E7A4C",
+        "$description": "Hijau Daun Limau: lapak buka, lunas, laba positif, stok aman"
+      },
+      "successSoft": {
+        "$type": "color",
+        "$value": "#E6F4EC",
+        "$description": "Latar lembut status berhasil/aman"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#9A5B00",
+        "$description": "Kuning Kunyit Tua: antrean Pending WA dan stok menipis"
+      },
+      "warningSoft": {
+        "$type": "color",
+        "$value": "#FEF3DD",
+        "$description": "Latar lembut status perhatian/pending"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#B83227",
+        "$description": "Merah Sambal: stok habis, selisih minus, aksi batal"
+      },
+      "dangerSoft": {
+        "$type": "color",
+        "$value": "#FDECEA",
+        "$description": "Latar lembut status peringatan keras"
+      }
+    }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": "8px" },
+    "md": { "$type": "dimension", "$value": "12px" },
+    "lg": { "$type": "dimension", "$value": "16px" },
+    "sheet": { "$type": "dimension", "$value": "20px" }
+  },
+  "spacing": {
+    "xs": { "$type": "dimension", "$value": "4px" },
+    "sm": { "$type": "dimension", "$value": "8px" },
+    "md": { "$type": "dimension", "$value": "12px" },
+    "lg": { "$type": "dimension", "$value": "16px" },
+    "xl": { "$type": "dimension", "$value": "24px" }
+  },
+  "night": {
+    "surface": {
+      "canvas": { "$type": "color", "$value": "#14110F", "$description": "Latar arang hangat untuk Mode Malam agar tidak menyilaukan mata" },
+      "card": { "$type": "color", "$value": "#221D1A", "$description": "Kartu Mode Malam" },
+      "selectedCard": { "$type": "color", "$value": "#2E1E16", "$description": "Kartu item terpilih Mode Malam" },
+      "subtle": { "$type": "color", "$value": "#2F2824", "$description": "Permukaan sekunder Mode Malam" },
+      "border": { "$type": "color", "$value": "#4A3F38", "$description": "Garis batas tegas Mode Malam" }
+    },
+    "text": {
+      "primary": { "$type": "color", "$value": "#FAF6F0", "$description": "Teks utama krem terang Mode Malam (kontras > 14:1)" },
+      "secondary": { "$type": "color", "$value": "#D6CAC0", "$description": "Teks sekunder Mode Malam (kontras > 9:1)" }
+    },
+    "brand": {
+      "primary": { "$type": "color", "$value": "#D9622B", "$description": "Terakota terang untuk tombol utama & border aktif Mode Malam" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "$type": "fontFamily", "$value": "Segoe UI" }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-01-buka-lapak" transform="translate(0, 0)">
+    <rect id="bg-01-buka-lapak" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="01-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="01-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="01-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="01-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="01-4-Title" x="18" y="57" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">Buka Lapak · Siomay Uhuy</text>
+    <text id="01-5-Subtitle" x="18" y="77" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Kamis, 03 Des 2026 (Contoh Mockup)</text>
+    <rect id="01-6-ModalCard" x="16" y="92" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.5"/>
+    <text id="01-7-ModalLbl" x="28" y="112" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Uang Kembalian Awal di Laci</text>
+    <text id="01-8-ModalVal" x="28" y="141" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Rp 150.000</text>
+    <rect id="01-9-PillUbah" x="278" y="114" width="84" height="32" rx="8" fill="#EFE6DA"/>
+    <text id="01-10-LabelUbah" x="320" y="134" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Ubah</text>
+    <text id="01-11-MenuSecTitle" x="18" y="186" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Bawaan Menu Hari Ini</text>
+    <rect id="01-12-PillPakaiSaran" x="256" y="170" width="118" height="24" rx="12" fill="#FCE8DC"/>
+    <text id="01-13-LabelPakaiSaran" x="315" y="185" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Pakai Saran</text>
+    <rect id="01-14-MenuStock-Siomay" x="16" y="202" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-15-MSName-Siomay" x="28" y="223" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Siomay</text>
+    <rect id="01-16-MSMinus-Siomay" x="28" y="234" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-17-MSMinusT-Siomay" x="44" y="251" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-18-MSQty-Siomay" x="103" y="250" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">100 biji</text>
+    <rect id="01-19-MSPlus-Siomay" x="146" y="234" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-20-MSPlusT-Siomay" x="162" y="251" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <rect id="01-21-MenuStock-TahuPutih" x="200" y="202" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-22-MSName-TahuPutih" x="212" y="223" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Tahu Putih</text>
+    <rect id="01-23-MSMinus-TahuPutih" x="212" y="234" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-24-MSMinusT-TahuPutih" x="228" y="251" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-25-MSQty-TahuPutih" x="287" y="250" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">40 biji</text>
+    <rect id="01-26-MSPlus-TahuPutih" x="330" y="234" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-27-MSPlusT-TahuPutih" x="346" y="251" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <rect id="01-28-MenuStock-TahuCoklat" x="16" y="274" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-29-MSName-TahuCoklat" x="28" y="295" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Tahu Coklat</text>
+    <rect id="01-30-MSMinus-TahuCoklat" x="28" y="306" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-31-MSMinusT-TahuCoklat" x="44" y="323" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-32-MSQty-TahuCoklat" x="103" y="322" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">30 biji</text>
+    <rect id="01-33-MSPlus-TahuCoklat" x="146" y="306" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-34-MSPlusT-TahuCoklat" x="162" y="323" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <rect id="01-35-MenuStock-Kentang" x="200" y="274" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-36-MSName-Kentang" x="212" y="295" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Kentang</text>
+    <rect id="01-37-MSMinus-Kentang" x="212" y="306" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-38-MSMinusT-Kentang" x="228" y="323" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-39-MSQty-Kentang" x="287" y="322" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">30 biji</text>
+    <rect id="01-40-MSPlus-Kentang" x="330" y="306" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-41-MSPlusT-Kentang" x="346" y="323" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <rect id="01-42-MenuStock-Telur" x="16" y="346" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-43-MSName-Telur" x="28" y="367" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Telur</text>
+    <rect id="01-44-MSMinus-Telur" x="28" y="378" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-45-MSMinusT-Telur" x="44" y="395" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-46-MSQty-Telur" x="103" y="394" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">25 biji</text>
+    <rect id="01-47-MSPlus-Telur" x="146" y="378" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-48-MSPlusT-Telur" x="162" y="395" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <rect id="01-49-MenuStock-KolPare" x="200" y="346" width="174" height="64" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-50-MSName-KolPare" x="212" y="367" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Kol / Pare</text>
+    <rect id="01-51-MSMinus-KolPare" x="212" y="378" width="32" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="01-52-MSMinusT-KolPare" x="228" y="395" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">-</text>
+    <text id="01-53-MSQty-KolPare" x="287" y="394" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">35 biji</text>
+    <rect id="01-54-MSPlus-KolPare" x="330" y="378" width="32" height="24" rx="6" fill="#FCE8DC"/>
+    <text id="01-55-MSPlusT-KolPare" x="346" y="395" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+    <text id="01-56-BumbuTitle" x="18" y="442" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Botol Bumbu Bawaan</text>
+    <text id="01-57-BumbuTotal" x="374" y="442" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Kacang: 3.600 ml</text>
+    <rect id="01-58-SupplyRow-0" x="16" y="456" width="358" height="46" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-59-SupName-0" x="28" y="482" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Bumbu Kacang Besar (600 ml)</text>
+    <rect id="01-60-SupBadge-0" x="274" y="463" width="88" height="32" rx="8" fill="#EFE6DA"/>
+    <text id="01-61-SupQty-0" x="318" y="482" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">4 btl</text>
+    <rect id="01-62-SupplyRow-1" x="16" y="510" width="358" height="46" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-63-SupName-1" x="28" y="536" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Bumbu Kacang Kecil (300 ml)</text>
+    <rect id="01-64-SupBadge-1" x="274" y="517" width="88" height="32" rx="8" fill="#EFE6DA"/>
+    <text id="01-65-SupQty-1" x="318" y="536" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">4 btl</text>
+    <rect id="01-66-SupplyRow-2" x="16" y="564" width="358" height="46" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-67-SupName-2" x="28" y="590" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Kecap Manis (sisa kemarin)</text>
+    <rect id="01-68-SupBadge-2" x="274" y="571" width="88" height="32" rx="8" fill="#E2F3E9"/>
+    <text id="01-69-SupQty-2" x="318" y="590" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">0.75 btl</text>
+    <rect id="01-70-SupplyRow-3" x="16" y="618" width="358" height="46" rx="12" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="01-71-SupName-3" x="28" y="644" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Saos Sambal (+1 cadangan)</text>
+    <rect id="01-72-SupBadge-3" x="274" y="625" width="88" height="32" rx="8" fill="#FDEFC9"/>
+    <text id="01-73-SupQty-3" x="318" y="644" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1 + 1 cad</text>
+    <rect id="01-74-CtaBuka" x="16" y="694" width="358" height="56" rx="12" fill="#B44C1E"/>
+    <text id="01-75-CtaBukaLbl" x="195" y="727" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Mulai Jualan Sekarang</text>
+    <rect id="01-76-BottomNavBg" x="0" y="768" width="390" height="76" fill="#FFFFFF"/>
+    <rect id="01-77-BottomNavBorder" x="0" y="768" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="01-78-ActiveIndicator-Kasir" x="16" y="769" width="65" height="4" rx="2" fill="#B44C1E"/>
+    <rect id="01-79-ActiveDot-Kasir" x="36" y="782" width="26" height="26" rx="8" fill="#FCE8DC"/>
+    <rect id="01-80-ActiveCore-Kasir" x="43" y="789" width="12" height="12" rx="3" fill="#B44C1E"/>
+    <text id="01-81-TabLabel-Kasir" x="48.5" y="826" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Kasir</text>
+    <rect id="01-82-InactiveIcon-Stok" x="135" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="01-83-TabLabel-Stok" x="145.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Stok</text>
+    <rect id="01-84-InactiveIcon-Riwayat" x="232" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="01-85-TabLabel-Riwayat" x="242.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Riwayat</text>
+    <rect id="01-86-InactiveIcon-Keuangan" x="329" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="01-87-TabLabel-Keuangan" x="339.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Keuangan</text>
+  </g>
+</svg>

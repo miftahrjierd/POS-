@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <g id="screen-05-riwayat-wa" transform="translate(0, 0)">
+    <rect id="bg-05-riwayat-wa" x="0" y="0" width="390" height="844" rx="28" fill="#FAF6F0" stroke="#D5C7B6" stroke-width="1.5"/>
+    <rect id="05-0-StatusBarBg" x="0" y="0" width="390" height="34" fill="#FAF6F0"/>
+    <text id="05-1-Clock" x="18" y="21" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">09:15</text>
+    <rect id="05-2-OfflineDot" x="288" y="13" width="9" height="9" rx="5" fill="#176B40"/>
+    <text id="05-3-OfflineLabel" x="374" y="20" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Offline Siap</text>
+    <text id="05-4-Title" x="18" y="61" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Riwayat &amp; WA</text>
+    <text id="05-5-CountLbl" x="374" y="58" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">19 transaksi</text>
+    <rect id="05-6-PillPendingWA1" x="16" y="82" width="132" height="38" rx="10" fill="#8A4F00"/>
+    <text id="05-7-LabelPendingWA1" x="82" y="105" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Pending WA (1)</text>
+    <rect id="05-8-PillHariIni18" x="154" y="82" width="114" height="38" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="05-9-LabelHariIni18" x="211" y="105" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Hari Ini (18)</text>
+    <rect id="05-10-PillArsip" x="274" y="82" width="100" height="38" rx="10" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="05-11-LabelArsip" x="324" y="105" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Arsip</text>
+    <rect id="05-12-PendingCard" x="16" y="134" width="358" height="196" rx="14" fill="#FFFDF7" stroke="#8A4F00" stroke-width="2"/>
+    <rect id="05-13-PillPENDINGWA" x="28" y="146" width="102" height="24" rx="6" fill="#FDEFC9"/>
+    <text id="05-14-LabelPENDINGWA" x="79" y="161" fill="#8A4F00" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PENDING WA</text>
+    <text id="05-15-WaTime" x="362" y="161" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">#WA-04 · 14:22</text>
+    <text id="05-16-WaCust" x="28" y="193" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Ibu Rina (Antar · Gang Melati)</text>
+    <text id="05-17-WaItems" x="28" y="216" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">4x Siomay, 2x Tahu, 2x Telur · Pisah, Pedas</text>
+    <text id="05-18-WaTotal" x="28" y="248" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Rp 20.000</text>
+    <rect id="05-19-BtnMarkPaid" x="28" y="268" width="138" height="48" rx="10" fill="#176B40"/>
+    <text id="05-20-BtnMarkPaidT" x="97" y="296" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Lunas</text>
+    <rect id="05-21-BtnNotaWa" x="174" y="268" width="94" height="48" rx="10" fill="#FCE8DC" stroke="#B44C1E" stroke-width="1.2"/>
+    <text id="05-22-BtnNotaWaT" x="221" y="295" fill="#8C3510" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Nota WA</text>
+    <rect id="05-23-BtnCancelWa" x="276" y="268" width="86" height="48" rx="10" fill="#FDE8E6" stroke="#B3261E" stroke-width="1.5"/>
+    <text id="05-24-BtnCancelWaT" x="319" y="295" fill="#B3261E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Batal</text>
+    <text id="05-25-DoneSec" x="18" y="360" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Transaksi Selesai Hari Ini</text>
+    <rect id="05-26-DoneCard-0" x="16" y="376" width="358" height="108" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="05-27-DMeta-0" x="28" y="401" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">#018 · 14:15 · Langsung</text>
+    <rect id="05-28-PillQRIS" x="300" y="386" width="62" height="24" rx="6" fill="#E2F3E9"/>
+    <text id="05-29-LabelQRIS" x="331" y="401" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">QRIS</text>
+    <text id="05-30-DItems-0" x="28" y="431" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">3x Siomay, 2x Tahu, 1x Kentang</text>
+    <text id="05-31-DTotal-0" x="28" y="464" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Rp 12.000</text>
+    <text id="05-32-DDetail-0" x="362" y="462" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Batalkan &gt;</text>
+    <rect id="05-33-DoneCard-1" x="16" y="496" width="358" height="108" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="05-34-DMeta-1" x="28" y="521" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">#017 · 14:04 · Langsung</text>
+    <rect id="05-35-PillTUNAI" x="300" y="506" width="62" height="24" rx="6" fill="#EFE6DA"/>
+    <text id="05-36-LabelTUNAI" x="331" y="521" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TUNAI</text>
+    <text id="05-37-DItems-1" x="28" y="551" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">5x Siomay, 1x Telur</text>
+    <text id="05-38-DTotal-1" x="28" y="584" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Rp 14.000</text>
+    <text id="05-39-DDetail-1" x="362" y="582" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Batalkan &gt;</text>
+    <rect id="05-40-DoneCard-2" x="16" y="616" width="358" height="108" rx="14" fill="#FFFFFF" stroke="#D5C7B6" stroke-width="1.2"/>
+    <text id="05-41-DMeta-2" x="28" y="641" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">#016 · 13:51 · Pesanan WA</text>
+    <rect id="05-42-PillQRIS" x="300" y="626" width="62" height="24" rx="6" fill="#E2F3E9"/>
+    <text id="05-43-LabelQRIS" x="331" y="641" fill="#176B40" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">QRIS</text>
+    <text id="05-44-DItems-2" x="28" y="671" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">6x Siomay, 3x Tahu, 2x Kentang</text>
+    <text id="05-45-DTotal-2" x="28" y="704" fill="#14110F" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Rp 23.000</text>
+    <text id="05-46-DDetail-2" x="362" y="702" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Nota WA · Batal</text>
+    <rect id="05-47-BottomNavBg" x="0" y="768" width="390" height="76" fill="#FFFFFF"/>
+    <rect id="05-48-BottomNavBorder" x="0" y="768" width="390" height="1.5" fill="#D5C7B6"/>
+    <rect id="05-49-InactiveIcon-Kasir" x="38" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="05-50-TabLabel-Kasir" x="48.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Kasir</text>
+    <rect id="05-51-InactiveIcon-Stok" x="135" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="05-52-TabLabel-Stok" x="145.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Stok</text>
+    <rect id="05-53-ActiveIndicator-Riwayat" x="210" y="769" width="65" height="4" rx="2" fill="#B44C1E"/>
+    <rect id="05-54-ActiveDot-Riwayat" x="230" y="782" width="26" height="26" rx="8" fill="#FCE8DC"/>
+    <rect id="05-55-ActiveCore-Riwayat" x="237" y="789" width="12" height="12" rx="3" fill="#B44C1E"/>
+    <text id="05-56-TabLabel-Riwayat" x="242.5" y="826" fill="#B44C1E" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Riwayat</text>
+    <rect id="05-57-InactiveIcon-Keuangan" x="329" y="784" width="22" height="22" rx="6" fill="#EFE6DA"/>
+    <text id="05-58-TabLabel-Keuangan" x="339.5" y="826" fill="#4A4039" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Keuangan</text>
+  </g>
+</svg>

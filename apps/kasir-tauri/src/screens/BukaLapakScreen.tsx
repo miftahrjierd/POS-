@@ -4,12 +4,12 @@ import { api, formatRupiah, todayIso } from "../lib/api";
 import type { Product, Supply } from "../lib/types";
 
 const BOTTLE_LEVELS = [
-  { label: "Habis", value: 0 },
-  { label: "1/4", value: 0.25 },
+  { label: "0", value: 0 },
   { label: "1/2", value: 0.5 },
-  { label: "3/4", value: 0.75 },
   { label: "1 Btl", value: 1 },
+  { label: "1.5", value: 1.5 },
   { label: "2 Btl", value: 2 },
+  { label: "3 Btl", value: 3 },
 ];
 
 interface BukaLapakScreenProps {
@@ -37,7 +37,6 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
   const [openingCash, setOpeningCash] = useState<string>("100000");
   const [stockMap, setStockMap] = useState<Record<string, number>>({});
   const [supplyOpenMap, setSupplyOpenMap] = useState<Record<string, number>>({});
-  const [supplyBackupMap, setSupplyBackupMap] = useState<Record<string, number>>({});
   const [carryOverInfo, setCarryOverInfo] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -58,27 +57,21 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
         if (!active) return;
         setCarryOverInfo(map);
         const initOpen: Record<string, number> = {};
-        const initBackup: Record<string, number> = {};
         for (const s of supplies) {
           if (s.carry_over && map[s.id] !== undefined) {
             initOpen[s.id] = map[s.id];
           } else {
-            initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 2 : 1;
+            initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 3 : 1;
           }
-          initBackup[s.id] = s.group_name === "Bumbu Kacang" ? 1 : 0;
         }
         setSupplyOpenMap(initOpen);
-        setSupplyBackupMap(initBackup);
       })
       .catch(() => {
         const initOpen: Record<string, number> = {};
-        const initBackup: Record<string, number> = {};
         for (const s of supplies) {
-          initOpen[s.id] = 1;
-          initBackup[s.id] = 0;
+          initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 3 : 1;
         }
         setSupplyOpenMap(initOpen);
-        setSupplyBackupMap(initBackup);
       });
     return () => {
       active = false;
@@ -106,7 +99,7 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
         supplies: supplies.map((s) => ({
           supply_id: s.id,
           opening_qty: Math.max(0, Number(supplyOpenMap[s.id] ?? 0)),
-          backup_qty: Math.max(0, Number(supplyBackupMap[s.id] ?? 0)),
+          backup_qty: 0,
         })),
         notes: notes.trim() ? notes.trim() : null,
       });
@@ -210,17 +203,16 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
       <div className="stack">
       <div className="card stack">
         <div className="section-header">
-          <h2 className="section-title">3. Botol Bumbu dan Pelengkap</h2>
+          <h2 className="section-title">3. Bawaan Bumbu di Motor</h2>
         </div>
         <p className="muted" style={{ margin: 0 }}>
-          Ketuk langsung isi botol di meja dan cadangan utuh. Sisa kecap/saos kemarin otomatis terisi.
+          Total botol yang dibawa dari rumah ke lokasi jualan. Sisa kecap/saos kemarin otomatis terisi.
         </p>
         <div className="stack">
           {supplies.map((s) => {
             const carried = carryOverInfo[s.id];
             const openQty = supplyOpenMap[s.id] ?? 0;
-            const backupQty = supplyBackupMap[s.id] ?? 0;
-            const totalBtl = Number((openQty + backupQty).toFixed(2));
+            const totalBtl = Number(openQty.toFixed(2));
             const totalMl = Math.round(totalBtl * s.unit_volume_ml);
 
             return (
@@ -229,46 +221,41 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
                   <div className="row-main">
                     <div style={{ fontWeight: 700 }}>{s.label}</div>
                     <div className="muted num">
-                      {s.group_name} ({s.unit_volume_ml} ml / btl)
+                      Total bawaan: {totalMl} ml ({s.unit_volume_ml} ml / btl)
                     </div>
                   </div>
                   <div className="row-wrap" style={{ gap: 6 }}>
                     {carried !== undefined && (
                       <span className="pill pill-warning num">Sisa kemarin: {carried}</span>
                     )}
-                    <span className="pill pill-subtle num">
-                      {totalBtl} btl ({totalMl} ml)
-                    </span>
+                    <span className="pill pill-subtle num">{totalBtl} btl</span>
                   </div>
                 </div>
 
                 {s.carry_over ? (
-                  <div className="field">
-                    <span className="field-label">Isi Botol di Meja (pilih 1)</span>
-                    <div className="bottle-level-grid">
-                      {BOTTLE_LEVELS.map((lvl) => (
-                        <button
-                          key={lvl.label}
-                          type="button"
-                          className={`level-btn num ${
-                            Math.abs(openQty - lvl.value) < 0.01 ? "active" : ""
-                          }`}
-                          onClick={() =>
-                            setSupplyOpenMap((prev) => ({
-                              ...prev,
-                              [s.id]: lvl.value,
-                            }))
-                          }
-                        >
-                          {lvl.label}
-                        </button>
-                      ))}
-                    </div>
+                  <div className="bottle-level-grid">
+                    {BOTTLE_LEVELS.map((lvl) => (
+                      <button
+                        key={lvl.label}
+                        type="button"
+                        className={`level-btn num ${
+                          Math.abs(openQty - lvl.value) < 0.01 ? "active" : ""
+                        }`}
+                        onClick={() =>
+                          setSupplyOpenMap((prev) => ({
+                            ...prev,
+                            [s.id]: lvl.value,
+                          }))
+                        }
+                      >
+                        {lvl.label}
+                      </button>
+                    ))}
                   </div>
                 ) : (
                   <div className="row">
                     <span className="field-label" style={{ margin: 0 }}>
-                      Botol Aktif di Meja
+                      Jumlah Botol Dibawa
                     </span>
                     <div className="stepper">
                       <button
@@ -280,11 +267,11 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
                             [s.id]: Math.max(0, (prev[s.id] ?? 0) - 1),
                           }))
                         }
-                        aria-label={`Kurangi botol aktif ${s.label}`}
+                        aria-label={`Kurangi botol ${s.label}`}
                       >
                         <IconMinus size={15} />
                       </button>
-                      <span className="stepper-val num">{openQty}</span>
+                      <span className="stepper-val num">{openQty} btl</span>
                       <button
                         type="button"
                         className="stepper-btn plus"
@@ -294,48 +281,13 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
                             [s.id]: (prev[s.id] ?? 0) + 1,
                           }))
                         }
-                        aria-label={`Tambah botol aktif ${s.label}`}
+                        aria-label={`Tambah botol ${s.label}`}
                       >
                         <IconPlus size={15} />
                       </button>
                     </div>
                   </div>
                 )}
-
-                <div className="row">
-                  <span className="field-label" style={{ margin: 0 }}>
-                    Cadangan Utuh (Segel)
-                  </span>
-                  <div className="stepper">
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() =>
-                        setSupplyBackupMap((prev) => ({
-                          ...prev,
-                          [s.id]: Math.max(0, (prev[s.id] ?? 0) - 1),
-                        }))
-                      }
-                      aria-label={`Kurangi cadangan ${s.label}`}
-                    >
-                      <IconMinus size={15} />
-                    </button>
-                    <span className="stepper-val num">{backupQty}</span>
-                    <button
-                      type="button"
-                      className="stepper-btn plus"
-                      onClick={() =>
-                        setSupplyBackupMap((prev) => ({
-                          ...prev,
-                          [s.id]: (prev[s.id] ?? 0) + 1,
-                        }))
-                      }
-                      aria-label={`Tambah cadangan ${s.label}`}
-                    >
-                      <IconPlus size={15} />
-                    </button>
-                  </div>
-                </div>
               </div>
             );
           })}

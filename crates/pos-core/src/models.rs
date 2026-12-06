@@ -286,6 +286,8 @@ pub struct AppSettings {
     pub logo_image_path: Option<String>,
     pub last_backup_at: Option<String>,
     pub sync_server_url: Option<String>,
+    pub cash_presets: Vec<i64>,
+    pub low_stock_threshold: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -317,24 +317,25 @@ button:disabled {
   padding-bottom: 94px;
 }
 
-/* Minimalist Bottom Navigation (Ref 0 + Ref 1: clean icons + active gold dot) */
+/* Minimalist 5-Tab Bottom Navigation with Center QRIS Action */
 .bottom-nav {
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
   background: var(--nav-bg);
   border-top: 1px solid var(--border);
-  padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
   z-index: 30;
 }
 
 .nav-item {
-  min-height: 50px;
+  min-height: 52px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: var(--nav-inactive);
   font-size: 11px;
   font-weight: 600;
@@ -360,10 +361,43 @@ button:disabled {
   margin-top: -1px;
 }
 
+.nav-item-qris {
+  gap: 4px;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.nav-item-qris.active::after {
+  display: none;
+}
+
+.nav-qris-pill {
+  width: 48px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(15, 90, 209, 0.28);
+  transition: transform 0.08s ease;
+}
+
+.nav-item-qris:active .nav-qris-pill {
+  transform: scale(0.94);
+}
+
+.nav-item-qris.active .nav-qris-pill {
+  background: var(--brand-accent);
+  color: var(--brand-accent-text);
+  box-shadow: 0 3px 10px rgba(242, 183, 5, 0.35);
+}
+
 .nav-badge {
   position: absolute;
   top: 2px;
-  right: 22%;
+  right: 16%;
   min-width: 17px;
   height: 17px;
   padding: 0 4px;
@@ -377,6 +411,11 @@ button:disabled {
   justify-content: center;
 }
 
+.nav-badge.danger {
+  background: var(--status-danger);
+  color: #ffffff;
+}
+
 /* ==========================================================================
    Airy Layout Primitives (Borderless Elevated Cards)
    ========================================================================== */
@@ -385,6 +424,10 @@ button:disabled {
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+}
+
+.app-content.stack > * {
+  flex-shrink: 0;
 }
 
 .stack-sm {
@@ -600,7 +643,10 @@ button:disabled {
 .tab-strip {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  min-height: 44px;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 0 4px;
@@ -1386,6 +1432,67 @@ button:disabled {
   color: var(--text-primary);
   font-size: 15px;
   margin-bottom: 4px;
+}
+
+/* v2.2 Dedicated QRIS Screen & Low-Stock Highlight */
+.menu-card.low-stock {
+  border-color: var(--status-warning);
+}
+
+.qris-stage {
+  max-width: 440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.qris-display-card {
+  background: #ffffff;
+  color: #0f1b2d;
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.qris-display-img {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1.5px solid #e4eaf2;
+  background: #ffffff;
+  padding: 8px;
+}
+
+.cash-preset-tag {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cash-preset-remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Responsive Tablet ("Tab") Layout Primitives (>= 700px) */

@@ -11,20 +11,24 @@ import type {
 
 interface PengaturanScreenProps {
   settings: AppSettings | null;
+  initialTab?: SettingsTab;
   onBack: () => void;
   onChanged: () => Promise<void>;
   notify: (msg: string, isError?: boolean) => void;
 }
 
-type SettingsTab = "MENU" | "PRESET" | "BOTOL" | "BRAND" | "DATABASE";
+type SettingsTab = "MENU" | "PRESET" | "KASIR_STOK" | "BOTOL" | "BRAND" | "DATABASE";
+
+const DEFAULT_CASH_PRESETS = [10000, 15000, 20000, 25000, 30000, 50000, 100000];
 
 export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
   settings,
+  initialTab = "MENU",
   onBack,
   onChanged,
   notify,
 }) => {
-  const [tab, setTab] = useState<SettingsTab>("MENU");
+  const [tab, setTab] = useState<SettingsTab>(initialTab);
   const [products, setProducts] = useState<Product[]>([]);
   const [presets, setPresets] = useState<BundlePreset[]>([]);
   const [supplies, setSupplies] = useState<Supply[]>([]);
@@ -49,6 +53,15 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
 
   // Brand & QRIS
   const [shopName, setShopName] = useState(settings?.shop_name ?? "Siomay Uhuy");
+
+  // v2.2 Kasir & Stok settings (Customer Cash Presets & Low-Stock Threshold)
+  const [cashPresets, setCashPresets] = useState<number[]>(
+    settings?.cash_presets?.length ? settings.cash_presets : DEFAULT_CASH_PRESETS
+  );
+  const [newCashInput, setNewCashInput] = useState("");
+  const [lowStockThreshold, setLowStockThreshold] = useState<number>(
+    settings?.low_stock_threshold ?? 5
+  );
 
   // DB actions
   const [restorePath, setRestorePath] = useState("");
@@ -78,7 +91,71 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
 
   useEffect(() => {
     if (settings?.shop_name) setShopName(settings.shop_name);
-  }, [settings?.shop_name]);
+    if (settings?.cash_presets?.length) setCashPresets(settings.cash_presets);
+    if (typeof settings?.low_stock_threshold === "number") {
+      setLowStockThreshold(settings.low_stock_threshold);
+    }
+  }, [settings?.shop_name, settings?.cash_presets, settings?.low_stock_threshold]);
+
+  const persistCashPresets = async (nextList: number[], successMsg: string) => {
+    const cleaned = Array.from(new Set(nextList.filter((n) => n > 0))).sort(
+      (a, b) => a - b
+    );
+    if (cleaned.length === 0) {
+      notify("Sisakan minimal 1 variasi nominal uang", true);
+      return;
+    }
+    setCashPresets(cleaned);
+    try {
+      await api.setSetting("cash_presets", JSON.stringify(cleaned));
+      await onChanged();
+      notify(successMsg);
+    } catch (err) {
+      notify(String(err), true);
+    }
+  };
+
+  const handleAddCashPreset = async () => {
+    const val = Math.round(Number(newCashInput));
+    if (!Number.isFinite(val) || val < 500) {
+      notify("Masukkan nominal minimal Rp 500 (misal: 7000 atau 35000)", true);
+      return;
+    }
+    if (cashPresets.includes(val)) {
+      notify(`Nominal ${formatRupiah(val)} sudah ada`, true);
+      return;
+    }
+    setNewCashInput("");
+    await persistCashPresets(
+      [...cashPresets, val],
+      `Nominal ${formatRupiah(val)} ditambahkan`
+    );
+  };
+
+  const handleRemoveCashPreset = async (val: number) => {
+    await persistCashPresets(
+      cashPresets.filter((n) => n !== val),
+      `Nominal ${formatRupiah(val)} dihapus`
+    );
+  };
+
+  const handleResetCashPresets = async () => {
+    await persistCashPresets(
+      DEFAULT_CASH_PRESETS,
+      "Variasi nominal uang dikembalikan ke bawaan"
+    );
+  };
+
+  const handleUpdateThreshold = async (nextVal: number) => {
+    const clamped = Math.max(0, Math.min(999, Math.round(nextVal)));
+    setLowStockThreshold(clamped);
+    try {
+      await api.setSetting("low_stock_threshold", String(clamped));
+      await onChanged();
+    } catch (err) {
+      notify(String(err), true);
+    }
+  };
 
   const handleSaveProduct = async () => {
     if (!prodName.trim()) {
@@ -327,6 +404,7 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
             [
               ["MENU", "Menu & Harga"],
               ["PRESET", "Paket Campur"],
+              ["KASIR_STOK", "Kasir & Stok"],
               ["BOTOL", "Botol Bumbu"],
               ["BRAND", "Logo & QRIS"],
               ["DATABASE", "Database"],
@@ -342,6 +420,111 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
             </button>
           ))}
         </div>
+
+        {/* TAB KASIR & STOK: VARIASI NOMINAL UANG & BATAS PERINGATAN STOK */}
+        {tab === "KASIR_STOK" && (
+          <div className="stack">
+            <div className="card stack">
+              <div>
+                <h2 className="section-title">Variasi Nominal Uang Pembeli</h2>
+                <p className="muted" style={{ margin: "4px 0 0" }}>
+                  Tombol pecahan cepat yang muncul di layar Bayar saat pembeli membayar tunai.
+                </p>
+              </div>
+
+              <div className="chip-row">
+                {cashPresets.map((nom) => (
+                  <span key={nom} className="cash-preset-tag num">
+                    <span>{formatRupiah(nom)}</span>
+                    <button
+                      type="button"
+                      className="cash-preset-remove"
+                      onClick={() => handleRemoveCashPreset(nom)}
+                      aria-label={`Hapus nominal ${formatRupiah(nom)}`}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+
+              <div className="field">
+                <label htmlFor="new-cash-preset">Tambah Variasi Nominal Baru (Rp)</label>
+                <div className="row" style={{ flexWrap: "nowrap" }}>
+                  <input
+                    id="new-cash-preset"
+                    className="input num"
+                    style={{ flex: 1 }}
+                    type="number"
+                    min={500}
+                    step={500}
+                    placeholder="Misal: 7000 atau 35000"
+                    value={newCashInput}
+                    onChange={(e) => setNewCashInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleAddCashPreset();
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={handleAddCashPreset}
+                  >
+                    <IconPlus size={16} />
+                    Tambah
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleResetCashPresets}
+                >
+                  Reset ke Nominal Bawaan
+                </button>
+              </div>
+            </div>
+
+            <div className="card stack">
+              <div>
+                <h2 className="section-title">Peringatan Stok Dandang Menipis</h2>
+                <p className="muted" style={{ margin: "4px 0 0" }}>
+                  Tampilkan notifikasi peringatan & badge di Kasir jika sisa menu kurang dari atau sama dengan batas ini (set 0 untuk menonaktifkan).
+                </p>
+              </div>
+
+              <div className="subcard row">
+                <span style={{ fontWeight: 700 }}>Batas Peringatan</span>
+                <div className="stepper">
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    onClick={() => handleUpdateThreshold(lowStockThreshold - 1)}
+                    aria-label="Kurangi batas peringatan stok"
+                  >
+                    −
+                  </button>
+                  <strong className="num" style={{ minWidth: 56, textAlign: "center" }}>
+                    {lowStockThreshold === 0 ? "Off" : `${lowStockThreshold} pcs`}
+                  </strong>
+                  <button
+                    type="button"
+                    className="stepper-btn plus"
+                    onClick={() => handleUpdateThreshold(lowStockThreshold + 1)}
+                    aria-label="Tambah batas peringatan stok"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* TAB 1: MENU & HARGA */}
         {tab === "MENU" && (

@@ -260,6 +260,8 @@ export interface AppSettings {
   logo_image_path: string | null;
   last_backup_at: string | null;
   sync_server_url: string | null;
+  cash_presets: number[];
+  low_stock_threshold: number;
 }
 
 export interface DbHealthInfo {

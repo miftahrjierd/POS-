@@ -7,6 +7,7 @@ interface StokScreenProps {
   sessionOpen: boolean;
   stocks: SessionStockView[];
   supplies: SessionSupplyView[];
+  lowStockThreshold: number;
   onOpenRestock: () => void;
   onOpenReduce: () => void;
 }
@@ -15,6 +16,7 @@ export const StokScreen: React.FC<StokScreenProps> = ({
   sessionOpen,
   stocks,
   supplies,
+  lowStockThreshold,
   onOpenRestock,
   onOpenReduce,
 }) => {
@@ -58,10 +60,14 @@ export const StokScreen: React.FC<StokScreenProps> = ({
         {stocks.map((st) => {
           const totalIn = Math.max(1, st.initial_qty + st.restocked_qty);
           const pct = Math.max(0, Math.min(100, (st.remaining_system_qty / totalIn) * 100));
+          const isLow =
+            lowStockThreshold > 0 &&
+            st.remaining_system_qty > 0 &&
+            st.remaining_system_qty <= lowStockThreshold;
           const barClass =
             st.remaining_system_qty <= 0
               ? "danger"
-              : st.remaining_system_qty <= 5
+              : isLow
               ? "warn"
               : "";
 
@@ -73,12 +79,16 @@ export const StokScreen: React.FC<StokScreenProps> = ({
                   className={`pill num ${
                     st.remaining_system_qty <= 0
                       ? "pill-danger"
-                      : st.remaining_system_qty <= 5
+                      : isLow
                       ? "pill-warning"
                       : "pill-success"
                   }`}
                 >
-                  Sisa {st.remaining_system_qty} pcs
+                  {st.remaining_system_qty <= 0
+                    ? "Habis"
+                    : isLow
+                    ? `Menipis: ${st.remaining_system_qty} pcs`
+                    : `Sisa ${st.remaining_system_qty} pcs`}
                 </span>
               </div>
               <div className="muted num" style={{ fontSize: 12 }}>
@@ -98,22 +108,23 @@ export const StokScreen: React.FC<StokScreenProps> = ({
         })}
       </div>
 
-      {/* Botol Bumbu & Pelengkap */}
+      {/* Bawaan Bumbu di Motor */}
       <div className="card stack">
         <div className="section-header">
-          <h2 className="section-title">Botol Bumbu & Pelengkap</h2>
+          <h2 className="section-title">Bawaan Bumbu di Motor</h2>
         </div>
         {supplies.map((sp) => {
-          const totalBtl = sp.opening_qty + sp.restocked_qty + sp.backup_qty;
+          const totalBtl = Number(
+            (sp.opening_qty + sp.restocked_qty + sp.backup_qty).toFixed(2)
+          );
           const totalMl = Math.round(totalBtl * sp.unit_volume_ml);
           return (
             <div key={sp.supply_id} className="row" style={{ padding: "2px 0" }}>
               <div className="row-main">
                 <div style={{ fontWeight: 700 }}>{sp.label}</div>
                 <div className="muted num" style={{ fontSize: 12 }}>
-                  Aktif {sp.opening_qty}
-                  {sp.restocked_qty > 0 ? ` + Tambah ${sp.restocked_qty}` : ""}
-                  {sp.backup_qty > 0 ? ` + Cadangan ${sp.backup_qty}` : ""} btl
+                  Awal {sp.opening_qty + sp.backup_qty}
+                  {sp.restocked_qty > 0 ? ` + Tambah ${sp.restocked_qty}` : ""} btl
                 </div>
               </div>
               <span className="pill pill-subtle num">

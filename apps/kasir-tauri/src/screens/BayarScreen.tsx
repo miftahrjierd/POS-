@@ -7,13 +7,14 @@ interface BayarScreenProps {
   stocks: SessionStockView[];
   cart: Record<string, number>;
   settings: AppSettings | null;
+  initialPaymentMethod?: "CASH" | "QRIS";
   onBack: () => void;
   onSuccess: (tx: Transaction, openWaReceipt?: boolean) => Promise<void>;
   notify: (msg: string, isError?: boolean) => void;
 }
 
-// Mutually exclusive serving mode (cannot pick both Bungkus and Makan Sini)
-const SERVING_OPTIONS = ["Bungkus", "Makan Sini"] as const;
+// Mutually exclusive serving mode (cannot pick both Bungkus and Makan di Tempat)
+const SERVING_OPTIONS = ["Bungkus", "Makan di Tempat"] as const;
 
 // Mutually exclusive spice level (cannot pick both Pedas and Tidak Pedas)
 const SPICE_OPTIONS = ["Pedas", "Sedang", "Tidak Pedas"] as const;
@@ -25,12 +26,15 @@ export const BayarScreen: React.FC<BayarScreenProps> = ({
   stocks,
   cart,
   settings,
+  initialPaymentMethod = "CASH",
   onBack,
   onSuccess,
   notify,
 }) => {
   const [channel, setChannel] = useState<"WALK_IN" | "WHATSAPP">("WALK_IN");
-  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "QRIS">("CASH");
+  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "QRIS">(
+    initialPaymentMethod
+  );
   const [discountInput, setDiscountInput] = useState<string>("0");
   const [cashInput, setCashInput] = useState<string>("");
   const [customerName, setCustomerName] = useState<string>("");
@@ -66,12 +70,15 @@ export const BayarScreen: React.FC<BayarScreenProps> = ({
 
   const quickCashOptions = useMemo(() => {
     const set = new Set<number>([totalAmount]);
-    const candidates = [10000, 15000, 20000, 25000, 30000, 50000, 100000];
+    const candidates =
+      settings?.cash_presets && settings.cash_presets.length > 0
+        ? settings.cash_presets
+        : [10000, 15000, 20000, 25000, 30000, 50000, 100000];
     for (const c of candidates) {
       if (c >= totalAmount) set.add(c);
     }
-    return Array.from(set).sort((a, b) => a - b).slice(0, 5);
-  }, [totalAmount]);
+    return Array.from(set).sort((a, b) => a - b).slice(0, 8);
+  }, [totalAmount, settings?.cash_presets]);
 
   const cashReceivedNum = cashInput.trim() === "" ? totalAmount : Number(cashInput) || 0;
   const changeAmount = cashReceivedNum - totalAmount;

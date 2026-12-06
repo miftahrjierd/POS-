@@ -270,6 +270,23 @@ impl PosDb {
                 )
                 .optional()?)
         };
+        let default_cash_presets = vec![10_000, 15_000, 20_000, 25_000, 30_000, 50_000, 100_000];
+        let cash_presets = get("cash_presets")?
+            .and_then(|raw| serde_json::from_str::<Vec<i64>>(&raw).ok())
+            .map(|mut list| {
+                list.retain(|&v| v > 0);
+                list.sort_unstable();
+                list.dedup();
+                list
+            })
+            .filter(|list| !list.is_empty())
+            .unwrap_or(default_cash_presets);
+
+        let low_stock_threshold = get("low_stock_threshold")?
+            .and_then(|raw| raw.trim().parse::<i64>().ok())
+            .map(|v| v.clamp(0, 999))
+            .unwrap_or(5);
+
         Ok(AppSettings {
             shop_name: get("shop_name")?.unwrap_or_else(|| "Siomay Uhuy".to_string()),
             theme_mode: get("theme_mode")?.unwrap_or_else(|| "DAY".to_string()),
@@ -277,6 +294,8 @@ impl PosDb {
             logo_image_path: get("logo_image_path")?,
             last_backup_at: get("last_backup_at")?,
             sync_server_url: get("sync_server_url")?,
+            cash_presets,
+            low_stock_threshold,
         })
     }
 

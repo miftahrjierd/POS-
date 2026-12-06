@@ -1,18 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 import { FoodIllustration } from "../components/FoodIllustrations";
-import { IconMinus, IconPlus, IconQr, IconTrash } from "../components/Icons";
+import { IconMinus, IconPlus, IconTrash } from "../components/Icons";
 import { formatRupiah } from "../lib/api";
-import type { AppSettings, BundlePreset, SessionStockView } from "../lib/types";
+import type { BundlePreset, SessionStockView } from "../lib/types";
 
 interface KasirScreenProps {
   stocks: SessionStockView[];
   presets: BundlePreset[];
   cart: Record<string, number>;
   activePresetId: string | null;
-  settings: AppSettings | null;
+  lowStockThreshold: number;
   isNightClosingHour: boolean;
   onChangeCart: (next: Record<string, number>, nextPresetId?: string | null) => void;
   onProceedPay: () => void;
+  onOpenRestock: () => void;
   onOpenCloseSession: () => void;
   notify: (msg: string, isError?: boolean) => void;
 }
@@ -22,15 +23,14 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
   presets,
   cart,
   activePresetId,
-  settings,
+  lowStockThreshold,
   isNightClosingHour,
   onChangeCart,
   onProceedPay,
+  onOpenRestock,
   onOpenCloseSession,
   notify,
 }) => {
-  const [showQrisModal, setShowQrisModal] = useState(false);
-
   const stockByProduct = new Map(stocks.map((s) => [s.product_id, s]));
 
   const adjustItem = (productId: string, delta: number) => {
@@ -101,10 +101,62 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
   }
 
   const activePresets = presets.filter((p) => p.is_active);
+  const allSoldOut =
+    stocks.length > 0 && stocks.every((s) => s.remaining_system_qty <= 0);
+  const lowStockItems =
+    lowStockThreshold > 0
+      ? stocks.filter((s) => s.remaining_system_qty <= lowStockThreshold)
+      : [];
 
   return (
     <div className="kasir-layout">
       <div className="stack">
+      {/* All Sold Out Banner (Lapak Motor: jualan sampai habis) */}
+      {allSoldOut && (
+        <div className="banner banner-success">
+          <div className="row-main">
+            <strong>Semua Stok Dandang Habis Terjual!</strong>
+            <div style={{ fontSize: 12, marginTop: 2 }}>
+              Alhamdulillah ludes. Siap tutup lapak & simpan laporan hari ini?
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-success btn-sm"
+            onClick={onOpenCloseSession}
+          >
+            Akhiri Jualan
+          </button>
+        </div>
+      )}
+
+      {/* Low-Stock Warning Banner */}
+      {!allSoldOut && lowStockItems.length > 0 && (
+        <div className="banner banner-warning">
+          <div className="row-main">
+            <strong>
+              Stok menipis:{" "}
+              {lowStockItems
+                .slice(0, 2)
+                .map((s) =>
+                  s.remaining_system_qty <= 0
+                    ? `${s.product_name} habis`
+                    : `${s.product_name} sisa ${s.remaining_system_qty} pcs`
+                )
+                .join(", ")}
+              {lowStockItems.length > 2 ? ` (+${lowStockItems.length - 2} lainnya)` : ""}
+            </strong>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={onOpenRestock}
+          >
+            + Restock
+          </button>
+        </div>
+      )}
+
       {/* 21:00+ Closing Reminder Banner */}
       {isNightClosingHour && (
         <div className="banner banner-warning">
@@ -124,19 +176,11 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
         </div>
       )}
 
-      {/* Paket Cepat Section + QRIS Quick Chip */}
+      {/* Paket Cepat Section */}
       {activePresets.length > 0 && (
         <div className="stack-sm">
           <div className="section-header">
             <h2 className="section-title">Paket Cepat</h2>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => setShowQrisModal(true)}
-            >
-              <IconQr size={14} />
-              QRIS
-            </button>
           </div>
           <div className="preset-strip">
             {activePresets.map((preset) => {
@@ -164,16 +208,6 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
       <div className="stack-sm">
         <div className="section-header">
           <h2 className="section-title">Menu Dandang</h2>
-          {activePresets.length === 0 && (
-            <button
-              type="button"
-              className="chip"
-              onClick={() => setShowQrisModal(true)}
-            >
-              <IconQr size={14} />
-              QRIS
-            </button>
-          )}
         </div>
 
         <div className="menu-grid">
@@ -181,13 +215,16 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
             const inCart = cart[st.product_id] ?? 0;
             const remainingAfterCart = st.remaining_system_qty - inCart;
             const isSoldOut = st.remaining_system_qty <= 0;
-            const isLow = st.remaining_system_qty > 0 && st.remaining_system_qty <= 5;
+            const isLow =
+              lowStockThreshold > 0 &&
+              st.remaining_system_qty > 0 &&
+              st.remaining_system_qty <= lowStockThreshold;
 
             return (
               <div
                 key={st.product_id}
                 className={`menu-card ${inCart > 0 ? "selected" : ""} ${
-                  isSoldOut ? "sold-out" : ""
+                  isSoldOut ? "sold-out" : isLow ? "low-stock" : ""
                 }`}
                 role="button"
                 tabIndex={0}
@@ -214,7 +251,13 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
                           isSoldOut ? "danger" : isLow ? "warn" : ""
                         }`}
                       />
-                      <span>{isSoldOut ? "Habis" : `Sisa ${remainingAfterCart}`}</span>
+                      <span>
+                        {isSoldOut
+                          ? "Habis"
+                          : isLow
+                          ? `Sisa ${remainingAfterCart} (!)`
+                          : `Sisa ${remainingAfterCart}`}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -328,52 +371,6 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
           </div>
         )}
       </aside>
-
-      {/* QRIS Popup Modal */}
-      {showQrisModal && (
-        <div className="modal-overlay" onClick={() => setShowQrisModal(false)}>
-          <div className="modal-card stack" onClick={(e) => e.stopPropagation()}>
-            <div className="section-header">
-              <h3 style={{ margin: 0, fontSize: 17 }}>
-                QRIS {settings?.shop_name ?? "Siomay Uhuy"}
-              </h3>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => setShowQrisModal(false)}
-              >
-                Tutup
-              </button>
-            </div>
-            {settings?.qris_image_path ? (
-              <div style={{ textAlign: "center" }}>
-                <img
-                  src={settings.qris_image_path}
-                  alt="Kode QRIS Siomay Uhuy"
-                  style={{
-                    width: "100%",
-                    maxWidth: 300,
-                    borderRadius: "var(--radius-md)",
-                  }}
-                />
-              </div>
-            ) : (
-              <div className="empty-state subcard">
-                <strong>Gambar QRIS Belum Dipasang</strong>
-                <p className="muted" style={{ margin: 0 }}>
-                  Upload foto QRIS usaha Anda di tab Keuangan lalu Pengaturan agar muncul penuh di layar ini.
-                </p>
-              </div>
-            )}
-            {totalAmount > 0 && (
-              <div className="banner banner-success">
-                <span>Total Pesanan Saat Ini</span>
-                <strong className="num">{formatRupiah(totalAmount)}</strong>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

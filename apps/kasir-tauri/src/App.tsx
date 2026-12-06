@@ -3,6 +3,7 @@ import {
   IconKasir,
   IconKeuangan,
   IconMoon,
+  IconQr,
   IconRiwayat,
   IconSettings,
   IconStok,
@@ -33,6 +34,7 @@ import { BukaLapakScreen } from "./screens/BukaLapakScreen";
 import { KasirScreen } from "./screens/KasirScreen";
 import { CatatBelanjaScreen, KeuanganScreen } from "./screens/KeuanganScreen";
 import { PengaturanScreen } from "./screens/PengaturanScreen";
+import { QrisScreen } from "./screens/QrisScreen";
 import { RiwayatScreen } from "./screens/RiwayatScreen";
 import {
   ReduceStockScreen,
@@ -41,7 +43,7 @@ import {
 } from "./screens/StokScreen";
 import { TutupLapakScreen } from "./screens/TutupLapakScreen";
 
-type MainTab = "KASIR" | "STOK" | "RIWAYAT" | "KEUANGAN";
+type MainTab = "KASIR" | "STOK" | "QRIS" | "RIWAYAT" | "KEUANGAN";
 type FocusedFlow =
   | null
   | "BAYAR"
@@ -74,6 +76,19 @@ export const App: React.FC = () => {
   // Live Kasir cart + active preset tracker
   const [cart, setCart] = useState<Record<string, number>>({});
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
+  const [bayarInitialMethod, setBayarInitialMethod] = useState<"CASH" | "QRIS">("CASH");
+  const [settingsInitialTab, setSettingsInitialTab] = useState<
+    "MENU" | "PRESET" | "KASIR_STOK" | "BOTOL" | "BRAND" | "DATABASE"
+  >("MENU");
+
+  // Android Hardware/Gesture Back button state refs
+  const navStateRef = useRef({
+    activeTab: "KASIR" as MainTab,
+    activeFlow: null as FocusedFlow,
+    showShiftSheet: false,
+    showNightModal: false,
+  });
+  const lastBackPressRef = useRef<number>(0);
 
   // Shift management bottom sheet (Akhiri Penjualan & Batalkan Shift)
   const [showShiftSheet, setShowShiftSheet] = useState(false);
@@ -157,6 +172,63 @@ export const App: React.FC = () => {
   useEffect(() => {
     refreshAll();
   }, [refreshAll]);
+
+  // Keep latest navigation state in ref for Android Back (popstate) handler
+  useEffect(() => {
+    navStateRef.current = {
+      activeTab,
+      activeFlow,
+      showShiftSheet,
+      showNightModal,
+    };
+  }, [activeTab, activeFlow, showShiftSheet, showNightModal]);
+
+  // Fix Android Hardware/Gesture Back Button so it navigates back inside the app instead of exiting immediately
+  useEffect(() => {
+    window.history.replaceState({ posRoot: true }, "");
+    window.history.pushState({ posGuard: true }, "");
+
+    const onPopState = () => {
+      const st = navStateRef.current;
+
+      if (st.showShiftSheet) {
+        setShowShiftSheet(false);
+        setConfirmCancelShift(false);
+        window.history.pushState({ posGuard: true }, "");
+        return;
+      }
+
+      if (st.showNightModal) {
+        setShowNightModal(false);
+        window.history.pushState({ posGuard: true }, "");
+        return;
+      }
+
+      if (st.activeFlow !== null) {
+        setActiveFlow(null);
+        window.history.pushState({ posGuard: true }, "");
+        return;
+      }
+
+      if (st.activeTab !== "KASIR") {
+        setActiveTab("KASIR");
+        window.history.pushState({ posGuard: true }, "");
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastBackPressRef.current < 2000) {
+        window.history.back();
+        return;
+      }
+      lastBackPressRef.current = now;
+      notify("Tekan kembali sekali lagi untuk keluar aplikasi");
+      window.history.pushState({ posGuard: true }, "");
+    };
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [notify]);
 
   // Watchdog: Jam 21:00 notifikasi akhiri penjualan & Jam 22:00 auto-tutup bila tidak ada transaksi 21:00-22:00
   useEffect(() => {
@@ -264,12 +336,35 @@ export const App: React.FC = () => {
           stocks={stocks}
           cart={cart}
           settings={settings}
+          initialPaymentMethod={bayarInitialMethod}
           onBack={() => setActiveFlow(null)}
-          onSuccess={async (_tx, openWaTab) => {
+          onSuccess={async (createdTx, openWaTab) => {
             setCart({});
             setActivePresetId(null);
             setActiveFlow(null);
+            setBayarInitialMethod("CASH");
             await refreshAll();
+            if (activeSession) {
+              try {
+                const latestStocks = await api.getSessionStocks(activeSession.id);
+                const threshold = settings?.low_stock_threshold ?? 5;
+                if (threshold > 0) {
+                  const soldIds = new Set(createdTx.items.map((it) => it.product_id));
+                  const newlyLow = latestStocks.filter(
+                    (s) => soldIds.has(s.product_id) && s.remaining_system_qty <= threshold
+                  );
+                  if (newlyLow.length > 0) {
+                    const summary = newlyLow
+                      .slice(0, 2)
+                      .map((s) => `${s.product_name} sisa ${s.remaining_system_qty}`)
+                      .join(", ");
+                    notify(`Stok dandang menipis: ${summary}`);
+                  }
+                }
+              } catch {
+                // Non-blocking warning check
+              }
+            }
             if (openWaTab) {
               setRiwayatFilter("ALL");
               setActiveTab("RIWAYAT");
@@ -381,6 +476,7 @@ export const App: React.FC = () => {
       <>
         <PengaturanScreen
           settings={settings}
+          initialTab={settingsInitialTab}
           onBack={() => setActiveFlow(null)}
           onChanged={refreshAll}
           notify={notify}
@@ -396,7 +492,17 @@ export const App: React.FC = () => {
 
   const pendingWaCount = transactions.filter((t) => t.status === "PENDING").length;
   const activeTxCount = transactions.filter((t) => t.status !== "CANCELLED").length;
-  const cartHasItems = Object.values(cart).some((q) => q > 0);
+  const cartItemCount = Object.values(cart).reduce((acc, q) => acc + (q > 0 ? q : 0), 0);
+  const cartHasItems = cartItemCount > 0;
+  const cartTotal = stocks.reduce(
+    (sum, s) => sum + (cart[s.product_id] ?? 0) * s.price,
+    0
+  );
+  const lowStockThreshold = settings?.low_stock_threshold ?? 5;
+  const lowStockItems =
+    activeSession && lowStockThreshold > 0
+      ? stocks.filter((s) => s.remaining_system_qty <= lowStockThreshold)
+      : [];
   const shopName = settings?.shop_name ?? "Siomay Uhuy";
   const elapsedMins = activeSession ? calcElapsedMinutes(activeSession.opened_at) : 0;
 
@@ -405,6 +511,8 @@ export const App: React.FC = () => {
       ? shopName
       : activeTab === "STOK"
       ? "Stok Lapak"
+      : activeTab === "QRIS"
+      ? `QRIS ${shopName}`
       : activeTab === "RIWAYAT"
       ? "Riwayat Pesanan"
       : "Keuangan";
@@ -413,9 +521,11 @@ export const App: React.FC = () => {
     activeTab === "KASIR"
       ? activeSession
         ? `Buka ${formatLocalClock(activeSession.opened_at)} • ${formatDurationMinutes(elapsedMins)}`
-        : "Siap mulai jualan hari ini?"
+        : "Sampai lokasi? Buka lapak dulu"
       : activeTab === "STOK"
-      ? "Pantau fisik dandang & botol bumbu"
+      ? "Pantau fisik dandang & bumbu di motor"
+      : activeTab === "QRIS"
+      ? "Tunjukkan ke pembeli untuk scan"
       : activeTab === "RIWAYAT"
       ? `${transactions.length} transaksi hari ini`
       : "Omzet, jam kerja, & belanja";
@@ -464,7 +574,10 @@ export const App: React.FC = () => {
             <button
               type="button"
               className="icon-btn"
-              onClick={() => setActiveFlow("SETTINGS")}
+              onClick={() => {
+                setSettingsInitialTab("MENU");
+                setActiveFlow("SETTINGS");
+              }}
               aria-label="Pengaturan"
             >
               <IconSettings size={17} />
@@ -490,13 +603,17 @@ export const App: React.FC = () => {
                   presets={presets}
                   cart={cart}
                   activePresetId={activePresetId}
-                  settings={settings}
+                  lowStockThreshold={lowStockThreshold}
                   isNightClosingHour={isNightClosingHour}
                   onChangeCart={(nextCart, nextPreset) => {
                     setCart(nextCart);
                     if (nextPreset !== undefined) setActivePresetId(nextPreset);
                   }}
-                  onProceedPay={() => setActiveFlow("BAYAR")}
+                  onProceedPay={() => {
+                    setBayarInitialMethod("CASH");
+                    setActiveFlow("BAYAR");
+                  }}
+                  onOpenRestock={() => setActiveFlow("RESTOCK")}
                   onOpenCloseSession={() => setActiveFlow("CLOSE_SESSION")}
                   notify={notify}
                 />
@@ -514,8 +631,26 @@ export const App: React.FC = () => {
                 sessionOpen={Boolean(activeSession)}
                 stocks={stocks}
                 supplies={sessionSupplies}
+                lowStockThreshold={lowStockThreshold}
                 onOpenRestock={() => setActiveFlow("RESTOCK")}
                 onOpenReduce={() => setActiveFlow("REDUCE")}
+              />
+            )}
+
+            {activeTab === "QRIS" && (
+              <QrisScreen
+                settings={settings}
+                cartTotal={cartTotal}
+                cartItemCount={cartItemCount}
+                sessionOpen={Boolean(activeSession)}
+                onProceedPayQris={() => {
+                  setBayarInitialMethod("QRIS");
+                  setActiveFlow("BAYAR");
+                }}
+                onOpenSettingsQris={() => {
+                  setSettingsInitialTab("BRAND");
+                  setActiveFlow("SETTINGS");
+                }}
               />
             )}
 
@@ -541,7 +676,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Minimalist 4-Tab Bottom Navigation Bar */}
+      {/* 5-Tab Bottom Navigation Bar with Prominent Center QRIS Button */}
       <nav className="bottom-nav" aria-label="Menu Utama">
         <button
           type="button"
@@ -559,6 +694,23 @@ export const App: React.FC = () => {
         >
           <IconStok size={20} />
           <span>Stok</span>
+          {lowStockItems.length > 0 && (
+            <span className="nav-badge danger" title="Stok dandang menipis">
+              !
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          className={`nav-item nav-item-qris ${activeTab === "QRIS" ? "active" : ""}`}
+          onClick={() => setActiveTab("QRIS")}
+          aria-label="Tampilkan QRIS"
+        >
+          <span className="nav-qris-pill">
+            <IconQr size={20} />
+          </span>
+          <span>QRIS</span>
         </button>
 
         <button

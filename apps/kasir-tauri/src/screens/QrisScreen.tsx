@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { IconQr } from "../components/Icons";
 import { formatRupiah } from "../lib/api";
 import type { AppSettings } from "../lib/types";
@@ -22,6 +22,14 @@ export const QrisScreen: React.FC<QrisScreenProps> = ({
 }) => {
   const shopName = settings?.shop_name ?? "Siomay Uhuy";
   const qrisSrc = settings?.qris_image_path ?? null;
+
+  // Auto keep-screen-on & boost brightness while showing QRIS to customer
+  useEffect(() => {
+    window.AndroidUpdater?.setQrisDisplayMode?.(true);
+    return () => {
+      window.AndroidUpdater?.setQrisDisplayMode?.(false);
+    };
+  }, []);
 
   return (
     <div className="qris-stage stack">

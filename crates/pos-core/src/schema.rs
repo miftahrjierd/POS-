@@ -251,6 +251,7 @@ fn seed_defaults_if_empty(conn: &Connection) -> PosResult<()> {
         conn.query_row("SELECT COUNT(*) FROM supplies", [], |row| row.get(0))?;
     if supply_count == 0 {
         let default_supplies = [
+            ("bumbu-kacang-1l", "Bumbu Kacang", "Botol 1 Liter", 1000_i64, 0_i64),
             ("bumbu-kacang-besar", "Bumbu Kacang", "Botol Besar", 600_i64, 0_i64),
             ("bumbu-kacang-kecil", "Bumbu Kacang", "Botol Kecil", 300, 0),
             ("kecap-manis", "Kecap", "Botol Kecap", 600, 1),
@@ -264,6 +265,13 @@ fn seed_defaults_if_empty(conn: &Connection) -> PosResult<()> {
                 params![id, grp, lbl, ml, carry, now],
             )?;
         }
+    } else {
+        // Ensure existing databases also receive the 1 Liter (1000 ml) bottle option
+        conn.execute(
+            "INSERT OR IGNORE INTO supplies (id, group_name, label, unit_volume_ml, carry_over, is_active, created_at, updated_at)
+             VALUES ('bumbu-kacang-1l', 'Bumbu Kacang', 'Botol 1 Liter', 1000, 0, 1, ?1, ?1)",
+            params![now],
+        )?;
     }
 
     let settings_defaults = [

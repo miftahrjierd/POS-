@@ -17,12 +17,14 @@ import {
   isTauriRuntime,
   todayIso,
 } from "./lib/api";
+import { checkGithubReleaseUpdate } from "./lib/updater";
 import type {
   AppSettings,
   BundlePreset,
   DailySession,
   DailySummary,
   DbHealthInfo,
+  Expense,
   Product,
   SessionStockView,
   SessionSupplyView,
@@ -31,7 +33,7 @@ import type {
 } from "./lib/types";
 import { BayarScreen } from "./screens/BayarScreen";
 import { BukaLapakScreen } from "./screens/BukaLapakScreen";
-import { KasirScreen } from "./screens/KasirScreen";
+import { KasirScreen, type HeldOrder } from "./screens/KasirScreen";
 import { CatatBelanjaScreen, KeuanganScreen } from "./screens/KeuanganScreen";
 import { PengaturanScreen } from "./screens/PengaturanScreen";
 import { QrisScreen } from "./screens/QrisScreen";
@@ -73,15 +75,104 @@ export const App: React.FC = () => {
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null);
   const [dbHealth, setDbHealth] = useState<DbHealthInfo | null>(null);
 
-  // Live Kasir cart + active preset tracker
+  // Live Kasir cart + active preset tracker + held orders queue
   const [cart, setCart] = useState<Record<string, number>>({});
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
+  const [heldOrders, setHeldOrders] = useState<HeldOrder[]>([]);
+  const heldCounterRef = useRef(1);
+  const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [bayarInitialMethod, setBayarInitialMethod] = useState<"CASH" | "QRIS">("CASH");
   const [settingsInitialTab, setSettingsInitialTab] = useState<
     "MENU" | "PRESET" | "KASIR_STOK" | "BOTOL" | "BRAND" | "DATABASE"
   >("MENU");
 
-  // Android Hardware/Gesture Back button state refs
+  // Optional 4-digit PIN Guard for sensitive actions (Pengaturan & Batalkan Shift)
+  const [pinPrompt, setPinPrompt] = useState<null | {
+    title: string;
+    onVerified: () => void;
+  }>(null);
+  const [pinEntry, setPinEntry] = useState("");
+  const [pinError, setPinError] = useState<string | null>(null);
+
+  const requirePinIfEnabled = useCallback(
+    (title: string, action: () => void) => {
+      if (!settings?.has_admin_pin) {
+        action();
+        return;
+      }
+      setPinEntry("");
+      setPinError(null);
+      setPinPrompt({ title, onVerified: action });
+    },
+    [settings?.has_admin_pin]
+  );
+
+  const handleSubmitPin = async () => {
+    if (!pinPrompt) return;
+    try {
+      const ok = await api.verifyAdminPin(pinEntry);
+      if (ok) {
+        const nextAction = pinPrompt.onVerified;
+        setPinPrompt(null);
+        setPinEntry("");
+        setPinError(null);
+        nextAction();
+      } else {
+        setPinError("PIN salah. Coba lagi.");
+        setPinEntry("");
+      }
+    } catch (err) {
+      setPinError(String(err));
+    }
+  };
+
+  const handleHoldCart = () => {
+    const hasItems = Object.values(cart).some((q) => q > 0);
+    if (!hasItems) return;
+    const idx = heldCounterRef.current++;
+    const nextHeld: HeldOrder = {
+      id: `hold-${Date.now()}-${idx}`,
+      label: `Antrian #${idx}`,
+      cart: { ...cart },
+      presetId: activePresetId,
+    };
+    setHeldOrders((prev) => [...prev, nextHeld]);
+    setCart({});
+    setActivePresetId(null);
+    notify(`${nextHeld.label} ditahan. Silakan layani pembeli berikutnya.`);
+  };
+
+  const handleResumeHeldOrder = (id: string) => {
+    const target = heldOrders.find((h) => h.id === id);
+    if (!target) return;
+    const currentHasItems = Object.values(cart).some((q) => q > 0);
+    setHeldOrders((prev) => {
+      const rest = prev.filter((h) => h.id !== id);
+      if (currentHasItems) {
+        const idx = heldCounterRef.current++;
+        return [
+          ...rest,
+          {
+            id: `hold-${Date.now()}-${idx}`,
+            label: `Antrian #${idx}`,
+            cart: { ...cart },
+            presetId: activePresetId,
+          },
+        ];
+      }
+      return rest;
+    });
+    setCart(target.cart);
+    setActivePresetId(target.presetId);
+    notify(`${target.label} dilanjutkan`);
+  };
+
+  const handleDiscardHeldOrder = (id: string) => {
+    setHeldOrders((prev) => prev.filter((h) => h.id !== id));
+  };
+
+  // Android Hardware/Gesture Back button state refs + tab history stack
+  const tabHistoryRef = useRef<MainTab[]>([]);
   const navStateRef = useRef({
     activeTab: "KASIR" as MainTab,
     activeFlow: null as FocusedFlow,
@@ -89,6 +180,15 @@ export const App: React.FC = () => {
     showNightModal: false,
   });
   const lastBackPressRef = useRef<number>(0);
+
+  const navigateTab = useCallback((nextTab: MainTab) => {
+    setActiveTab((prev) => {
+      if (prev !== nextTab) {
+        tabHistoryRef.current = [...tabHistoryRef.current.slice(-10), prev];
+      }
+      return nextTab;
+    });
+  }, []);
 
   // Shift management bottom sheet (Akhiri Penjualan & Batalkan Shift)
   const [showShiftSheet, setShowShiftSheet] = useState(false);
@@ -107,6 +207,9 @@ export const App: React.FC = () => {
   // Toast feedback
   const [toast, setToast] = useState<{ msg: string; isError: boolean } | null>(null);
   const [loadingInit, setLoadingInit] = useState(true);
+  const [availableUpdateVersion, setAvailableUpdateVersion] = useState<string | null>(
+    null
+  );
 
   const notify = useCallback((msg: string, isError = false) => {
     setToast({ msg, isError });
@@ -173,6 +276,28 @@ export const App: React.FC = () => {
     refreshAll();
   }, [refreshAll]);
 
+  // Silent background update check when online (never blocks offline POS usage)
+  useEffect(() => {
+    if (!isTauriRuntime()) return;
+    let active = true;
+    checkGithubReleaseUpdate()
+      .then((info) => {
+        if (!active) return;
+        if (info.hasUpdate && info.apkUrl) {
+          setAvailableUpdateVersion(info.latestVersion);
+          notify(
+            `Update v${info.latestVersion} tersedia! Buka Keuangan -> Pengaturan -> Database & Update.`
+          );
+        }
+      })
+      .catch(() => {
+        // Offline or no release yet: stay completely silent
+      });
+    return () => {
+      active = false;
+    };
+  }, [notify]);
+
   // Keep latest navigation state in ref for Android Back (popstate) handler
   useEffect(() => {
     navStateRef.current = {
@@ -183,51 +308,55 @@ export const App: React.FC = () => {
     };
   }, [activeTab, activeFlow, showShiftSheet, showNightModal]);
 
-  // Fix Android Hardware/Gesture Back Button so it navigates back inside the app instead of exiting immediately
+  // Native Android Back Button & Side-Swipe Gesture handler (works on all Android/Samsung gesture nav!)
   useEffect(() => {
-    window.history.replaceState({ posRoot: true }, "");
-    window.history.pushState({ posGuard: true }, "");
-
-    const onPopState = () => {
+    const handleBack = (): boolean => {
       const st = navStateRef.current;
 
       if (st.showShiftSheet) {
         setShowShiftSheet(false);
         setConfirmCancelShift(false);
-        window.history.pushState({ posGuard: true }, "");
-        return;
+        return true;
       }
 
       if (st.showNightModal) {
         setShowNightModal(false);
-        window.history.pushState({ posGuard: true }, "");
-        return;
+        return true;
       }
 
       if (st.activeFlow !== null) {
         setActiveFlow(null);
-        window.history.pushState({ posGuard: true }, "");
-        return;
+        return true;
+      }
+
+      if (tabHistoryRef.current.length > 0) {
+        const prevTab = tabHistoryRef.current[tabHistoryRef.current.length - 1];
+        tabHistoryRef.current = tabHistoryRef.current.slice(0, -1);
+        setActiveTab(prevTab);
+        return true;
       }
 
       if (st.activeTab !== "KASIR") {
         setActiveTab("KASIR");
-        window.history.pushState({ posGuard: true }, "");
-        return;
+        return true;
       }
 
       const now = Date.now();
       if (now - lastBackPressRef.current < 2000) {
-        window.history.back();
-        return;
+        if (window.AndroidUpdater?.exitApp) {
+          window.AndroidUpdater.exitApp();
+        }
+        return true;
       }
       lastBackPressRef.current = now;
       notify("Tekan kembali sekali lagi untuk keluar aplikasi");
-      window.history.pushState({ posGuard: true }, "");
+      return true;
     };
 
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    window.__handleAndroidBack = handleBack;
+    return () => {
+      delete window.__handleAndroidBack;
+    };
   }, [notify]);
 
   // Watchdog: Jam 21:00 notifikasi akhiri penjualan & Jam 22:00 auto-tutup bila tidak ada transaksi 21:00-22:00
@@ -455,8 +584,13 @@ export const App: React.FC = () => {
     return (
       <>
         <CatatBelanjaScreen
-          onBack={() => setActiveFlow(null)}
+          initialExpense={editingExpense}
+          onBack={() => {
+            setEditingExpense(null);
+            setActiveFlow(null);
+          }}
           onSaved={async () => {
+            setEditingExpense(null);
             await refreshAll();
             setActiveFlow(null);
           }}
@@ -575,13 +709,17 @@ export const App: React.FC = () => {
               type="button"
               className="icon-btn"
               onClick={() => {
-                setSettingsInitialTab("MENU");
-                setActiveFlow("SETTINGS");
+                requirePinIfEnabled("Masukkan PIN untuk Pengaturan", () => {
+                  setSettingsInitialTab(availableUpdateVersion ? "DATABASE" : "MENU");
+                  setActiveFlow("SETTINGS");
+                });
               }}
               aria-label="Pengaturan"
             >
               <IconSettings size={17} />
-              {dbHealth?.needs_weekly_backup && <span className="badge-count">!</span>}
+              {(dbHealth?.needs_weekly_backup || availableUpdateVersion) && (
+                <span className="badge-count">!</span>
+              )}
             </button>
           )}
         </div>
@@ -603,12 +741,16 @@ export const App: React.FC = () => {
                   presets={presets}
                   cart={cart}
                   activePresetId={activePresetId}
+                  heldOrders={heldOrders}
                   lowStockThreshold={lowStockThreshold}
                   isNightClosingHour={isNightClosingHour}
                   onChangeCart={(nextCart, nextPreset) => {
                     setCart(nextCart);
                     if (nextPreset !== undefined) setActivePresetId(nextPreset);
                   }}
+                  onHoldCart={handleHoldCart}
+                  onResumeHeldOrder={handleResumeHeldOrder}
+                  onDiscardHeldOrder={handleDiscardHeldOrder}
                   onProceedPay={() => {
                     setBayarInitialMethod("CASH");
                     setActiveFlow("BAYAR");
@@ -621,6 +763,7 @@ export const App: React.FC = () => {
                 <BukaLapakScreen
                   products={products}
                   supplies={supplies}
+                  settings={settings}
                   onOpened={refreshAll}
                   notify={notify}
                 />
@@ -668,7 +811,15 @@ export const App: React.FC = () => {
             {activeTab === "KEUANGAN" && (
               <KeuanganScreen
                 refreshTick={refreshTick}
-                onOpenAddExpense={() => setActiveFlow("ADD_EXPENSE")}
+                onOpenAddExpense={() => {
+                  setEditingExpense(null);
+                  setActiveFlow("ADD_EXPENSE");
+                }}
+                onEditExpense={(ex) => {
+                  setEditingExpense(ex);
+                  setActiveFlow("ADD_EXPENSE");
+                }}
+                onChanged={refreshAll}
                 notify={notify}
               />
             )}
@@ -681,7 +832,7 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={`nav-item ${activeTab === "KASIR" ? "active" : ""}`}
-          onClick={() => setActiveTab("KASIR")}
+          onClick={() => navigateTab("KASIR")}
         >
           <IconKasir size={20} />
           <span>Kasir</span>
@@ -690,7 +841,7 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={`nav-item ${activeTab === "STOK" ? "active" : ""}`}
-          onClick={() => setActiveTab("STOK")}
+          onClick={() => navigateTab("STOK")}
         >
           <IconStok size={20} />
           <span>Stok</span>
@@ -704,7 +855,7 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={`nav-item nav-item-qris ${activeTab === "QRIS" ? "active" : ""}`}
-          onClick={() => setActiveTab("QRIS")}
+          onClick={() => navigateTab("QRIS")}
           aria-label="Tampilkan QRIS"
         >
           <span className="nav-qris-pill">
@@ -718,7 +869,7 @@ export const App: React.FC = () => {
           className={`nav-item ${activeTab === "RIWAYAT" ? "active" : ""}`}
           onClick={() => {
             setRiwayatFilter("ALL");
-            setActiveTab("RIWAYAT");
+            navigateTab("RIWAYAT");
           }}
         >
           <IconRiwayat size={20} />
@@ -729,7 +880,7 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={`nav-item ${activeTab === "KEUANGAN" ? "active" : ""}`}
-          onClick={() => setActiveTab("KEUANGAN")}
+          onClick={() => navigateTab("KEUANGAN")}
         >
           <IconKeuangan size={20} />
           <span>Keuangan</span>
@@ -777,7 +928,11 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className="option-card danger"
-                  onClick={() => setConfirmCancelShift(true)}
+                  onClick={() =>
+                    requirePinIfEnabled("Masukkan PIN untuk Batalkan Shift", () =>
+                      setConfirmCancelShift(true)
+                    )
+                  }
                 >
                   <span className="option-card-title">Batalkan Shift Ini</span>
                   <span className="option-card-desc">
@@ -851,6 +1006,53 @@ export const App: React.FC = () => {
                 }}
               >
                 Akhiri Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Optional 4-Digit PIN Verification Modal */}
+      {pinPrompt && (
+        <div className="modal-overlay" onClick={() => setPinPrompt(null)}>
+          <div className="modal-card stack" onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ margin: 0, fontSize: 17 }}>{pinPrompt.title}</h3>
+            <input
+              className="input input-lg num"
+              style={{ textAlign: "center", letterSpacing: 10 }}
+              type="password"
+              inputMode="numeric"
+              maxLength={4}
+              placeholder="••••"
+              autoFocus
+              value={pinEntry}
+              onChange={(e) => {
+                setPinError(null);
+                setPinEntry(e.target.value.replace(/\D/g, "").slice(0, 4));
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && pinEntry.length === 4) {
+                  e.preventDefault();
+                  handleSubmitPin();
+                }
+              }}
+            />
+            {pinError && <div className="banner banner-danger">{pinError}</div>}
+            <div className="grid-2">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setPinPrompt(null)}
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={pinEntry.length !== 4}
+                onClick={handleSubmitPin}
+              >
+                Lanjutkan
               </button>
             </div>
           </div>

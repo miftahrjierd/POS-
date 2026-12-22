@@ -262,6 +262,9 @@ export interface AppSettings {
   sync_server_url: string | null;
   cash_presets: number[];
   low_stock_threshold: number;
+  default_opening_stocks: Record<string, number>;
+  default_opening_supplies: Record<string, number>;
+  has_admin_pin: boolean;
 }
 
 export interface DbHealthInfo {

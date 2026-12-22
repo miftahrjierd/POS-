@@ -21,3 +21,8 @@ Thumbs.db
 
 *.apk
 *.idsig
+*.keystore
+*.jks
+*.p12
+.env
+.env.*

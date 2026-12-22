@@ -122,6 +122,18 @@ export const api = {
   recordExpense: (input: RecordExpenseInput) =>
     invoke<Expense>("record_expense", { input }),
 
+  updateExpense: (id: string, input: RecordExpenseInput) =>
+    invoke<Expense>("update_expense", { id, input }),
+
+  deleteExpense: (id: string) =>
+    invoke<void>("delete_expense", { id }),
+
+  setAdminPin: (newPin: string | null) =>
+    invoke<void>("set_admin_pin", { newPin }),
+
+  verifyAdminPin: (pin: string) =>
+    invoke<boolean>("verify_admin_pin", { pin }),
+
   listExpenses: (startDate: string, endDate: string) =>
     invoke<Expense[]>("list_expenses", { startDate, endDate }),
 

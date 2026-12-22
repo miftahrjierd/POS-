@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { IconBack, IconPlus } from "../components/Icons";
 import { api, daysAgoIso, formatBytes, formatRupiah, todayIso } from "../lib/api";
+import {
+  checkGithubReleaseUpdate,
+  getInstalledVersion,
+  isAndroidUpdaterAvailable,
+  type ReleaseUpdateInfo,
+} from "../lib/updater";
 import type {
   AppSettings,
   BundlePreset,
@@ -67,6 +73,128 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
   const [restorePath, setRestorePath] = useState("");
   const [confirmClearStep, setConfirmClearStep] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  // In-App APK Update state
+  const installedVersion = getInstalledVersion();
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<ReleaseUpdateInfo | null>(null);
+  const [updateProgress, setUpdateProgress] = useState<number | null>(null);
+  const [updateStatusMsg, setUpdateStatusMsg] = useState<string | null>(null);
+  const [downloadingUpdate, setDownloadingUpdate] = useState(false);
+
+  // Admin 4-digit PIN state
+  const [pinInput, setPinInput] = useState("");
+  const [savingPin, setSavingPin] = useState(false);
+
+  useEffect(() => {
+    window.__onApkUpdateProgress = (pct: number) => {
+      setUpdateProgress(pct);
+    };
+    window.__onApkUpdateStatus = (status: string, message: string) => {
+      setUpdateStatusMsg(message);
+      if (status === "DOWNLOADING") {
+        setDownloadingUpdate(true);
+      } else if (status === "INSTALLING") {
+        setDownloadingUpdate(false);
+        notify("APK selesai diunduh. Ketuk Update pada popup Android.");
+      } else if (status === "NEED_PERMISSION") {
+        setDownloadingUpdate(false);
+        notify(message, true);
+      } else if (status === "ERROR") {
+        setDownloadingUpdate(false);
+        setUpdateProgress(null);
+        notify(message, true);
+      }
+    };
+    window.__onBackupFilePicked = (filePath: string) => {
+      setRestorePath(filePath);
+      notify("File backup .db dipilih! Ketuk 'Pulihkan dari File Backup' untuk melanjutkan.");
+    };
+    window.__onNativeError = (msg: string) => {
+      notify(msg, true);
+    };
+    return () => {
+      delete window.__onApkUpdateProgress;
+      delete window.__onApkUpdateStatus;
+      delete window.__onBackupFilePicked;
+      delete window.__onNativeError;
+    };
+  }, [notify]);
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    setUpdateStatusMsg(null);
+    try {
+      const info = await checkGithubReleaseUpdate();
+      setUpdateInfo(info);
+      if (info.hasUpdate) {
+        notify(`Versi baru v${info.latestVersion} tersedia!`);
+      } else {
+        notify(`Aplikasi sudah versi terbaru (v${info.currentVersion})`);
+      }
+    } catch (err) {
+      const msg =
+        err instanceof TypeError
+          ? "Tidak ada koneksi internet. Cek update butuh Wi-Fi / data seluler."
+          : err instanceof Error
+          ? err.message
+          : String(err);
+      setUpdateStatusMsg(msg);
+      notify(msg, true);
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
+  const handleStartApkUpdate = () => {
+    if (!updateInfo?.apkUrl) {
+      notify("File APK belum terlampir pada rilis GitHub terbaru", true);
+      return;
+    }
+    if (!isAndroidUpdaterAvailable()) {
+      window.open(updateInfo.apkUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setDownloadingUpdate(true);
+    setUpdateProgress(0);
+    setUpdateStatusMsg("Memulai unduhan APK...");
+    window.AndroidUpdater?.downloadAndInstall(
+      updateInfo.apkUrl,
+      updateInfo.expectedSha256
+    );
+  };
+
+  const handleSavePin = async () => {
+    const clean = pinInput.trim();
+    if (!/^\d{4}$/.test(clean)) {
+      notify("PIN harus tepat 4 angka (0-9)", true);
+      return;
+    }
+    setSavingPin(true);
+    try {
+      await api.setAdminPin(clean);
+      setPinInput("");
+      await onChanged();
+      notify("PIN Pengaman 4 angka aktif");
+    } catch (err) {
+      notify(String(err), true);
+    } finally {
+      setSavingPin(false);
+    }
+  };
+
+  const handleDisablePin = async () => {
+    setSavingPin(true);
+    try {
+      await api.setAdminPin(null);
+      await onChanged();
+      notify("PIN Pengaman dinonaktifkan");
+    } catch (err) {
+      notify(String(err), true);
+    } finally {
+      setSavingPin(false);
+    }
+  };
 
   const loadAll = useCallback(async () => {
     try {
@@ -312,11 +440,20 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
     }
   };
 
-  const handleBackupNow = async () => {
+  const handleBackupNow = async (shareAfter = false) => {
     setBusy(true);
     try {
       const savedPath = await api.backupDatabase();
-      notify(`Backup berhasil disimpan di: ${savedPath}`);
+      if (shareAfter && isAndroidUpdaterAvailable()) {
+        window.AndroidUpdater?.shareLocalFile(
+          savedPath,
+          "application/octet-stream",
+          "Kirim Backup Database Siomay Uhuy (.db)"
+        );
+        notify("Backup dibuat. Pilih WhatsApp / Google Drive untuk menyimpan salinan.");
+      } else {
+        notify(`Backup berhasil disimpan di: ${savedPath}`);
+      }
       await Promise.all([loadAll(), onChanged()]);
     } catch (err) {
       notify(String(err), true);
@@ -343,11 +480,20 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
     }
   };
 
-  const handleExportCsv = async () => {
+  const handleExportCsv = async (shareAfter = false) => {
     setBusy(true);
     try {
       const csvPath = await api.exportCsv(daysAgoIso(30), todayIso());
-      notify(`Laporan CSV 30 hari disimpan di: ${csvPath}`);
+      if (shareAfter && isAndroidUpdaterAvailable()) {
+        window.AndroidUpdater?.shareLocalFile(
+          csvPath,
+          "text/csv",
+          "Bagikan Laporan CSV Siomay Uhuy"
+        );
+        notify("Laporan CSV siap dibagikan.");
+      } else {
+        notify(`Laporan CSV 30 hari disimpan di: ${csvPath}`);
+      }
     } catch (err) {
       notify(String(err), true);
     } finally {
@@ -407,7 +553,7 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
               ["KASIR_STOK", "Kasir & Stok"],
               ["BOTOL", "Botol Bumbu"],
               ["BRAND", "Logo & QRIS"],
-              ["DATABASE", "Database"],
+              ["DATABASE", "Database & Update"],
             ] as [SettingsTab, string][]
           ).map(([k, label]) => (
             <button
@@ -755,6 +901,24 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                   value={supMl}
                   onChange={(e) => setSupMl(e.target.value)}
                 />
+                <div className="chip-row" style={{ marginTop: 4 }}>
+                  {[
+                    { label: "300 ml", val: "300" },
+                    { label: "500 ml", val: "500" },
+                    { label: "600 ml", val: "600" },
+                    { label: "1 Liter (1000 ml)", val: "1000" },
+                    { label: "1.5 Liter", val: "1500" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.val}
+                      type="button"
+                      className={`chip subtle num ${supMl === opt.val ? "active" : ""}`}
+                      onClick={() => setSupMl(opt.val)}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <label className="row" style={{ justifyContent: "flex-start", gap: 10 }}>
                 <input
@@ -880,9 +1044,77 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
           </div>
         )}
 
-        {/* TAB 5: DATABASE & BACKUP */}
+        {/* TAB 5: DATABASE, BACKUP & UPDATE APLIKASI */}
         {tab === "DATABASE" && (
           <div className="stack">
+            <div className="card stack">
+              <div className="section-header">
+                <h2 className="section-title">Update Aplikasi (Tanpa Install Ulang)</h2>
+                <span className="pill pill-subtle num">v{installedVersion}</span>
+              </div>
+              <p className="muted" style={{ margin: 0 }}>
+                Cek pembaruan langsung dari GitHub Releases saat HP terhubung internet. Data transaksi & stok lokal tetap aman.
+              </p>
+
+              <button
+                type="button"
+                className="btn btn-primary btn-full"
+                disabled={checkingUpdate || downloadingUpdate}
+                onClick={handleCheckUpdate}
+              >
+                {checkingUpdate ? "Mengecek versi terbaru..." : "Cek Update Sekarang"}
+              </button>
+
+              {updateInfo && (
+                <div
+                  className={`banner ${
+                    updateInfo.hasUpdate ? "banner-warning" : "banner-success"
+                  }`}
+                >
+                  <div className="row-main">
+                    <strong>
+                      {updateInfo.hasUpdate
+                        ? `Versi baru v${updateInfo.latestVersion} tersedia`
+                        : `Sudah versi terbaru (v${updateInfo.currentVersion})`}
+                    </strong>
+                    {updateInfo.releaseNotes && (
+                      <div style={{ fontSize: 12, marginTop: 4, whiteSpace: "pre-line" }}>
+                        {updateInfo.releaseNotes}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {updateInfo?.hasUpdate && updateInfo.apkUrl && (
+                <button
+                  type="button"
+                  className="btn btn-success btn-full"
+                  disabled={downloadingUpdate}
+                  onClick={handleStartApkUpdate}
+                >
+                  {downloadingUpdate
+                    ? `Mengunduh... ${updateProgress ?? 0}%`
+                    : `Download & Update ke v${updateInfo.latestVersion}`}
+                </button>
+              )}
+
+              {downloadingUpdate && updateProgress !== null && (
+                <div className="stock-bar-track" style={{ height: 8 }}>
+                  <div
+                    className="stock-bar-fill"
+                    style={{ width: `${updateProgress}%` }}
+                  />
+                </div>
+              )}
+
+              {updateStatusMsg && (
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {updateStatusMsg}
+                </div>
+              )}
+            </div>
+
             <div className="card stack">
               <h2 className="section-title">Kesehatan Database Lokal (SQLite)</h2>
               {dbHealth && (
@@ -914,39 +1146,101 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                 type="button"
                 className="btn btn-primary btn-full"
                 disabled={busy}
-                onClick={handleBackupNow}
+                onClick={() => handleBackupNow(isAndroidUpdaterAvailable())}
               >
-                Backup Database (.db) Sekarang
+                {isAndroidUpdaterAvailable()
+                  ? "Backup & Kirim ke WA / Google Drive (.db)"
+                  : "Backup Database (.db) Sekarang"}
               </button>
               <button
                 type="button"
                 className="btn btn-secondary btn-full"
                 disabled={busy}
-                onClick={handleExportCsv}
+                onClick={() => handleExportCsv(isAndroidUpdaterAvailable())}
               >
-                Export Laporan Transaksi 30 Hari (.csv)
+                {isAndroidUpdaterAvailable()
+                  ? "Export & Bagikan Laporan 30 Hari (.csv)"
+                  : "Export Laporan Transaksi 30 Hari (.csv)"}
               </button>
             </div>
 
             <div className="card stack">
               <h2 className="section-title">Pulihkan Database (Restore .db)</h2>
               <p className="muted" style={{ margin: 0 }}>
-                Tempel lokasi file backup .db. Sistem otomatis membuat salinan pengaman sebelum mengganti data aktif.
+                Pilih file backup .db dari HP atau tempel lokasinya. Sistem otomatis memvalidasi file SQLite dan membuat salinan pengaman dulu.
               </p>
+              {isAndroidUpdaterAvailable() && (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-full"
+                  disabled={busy}
+                  onClick={() => window.AndroidUpdater?.pickBackupFile()}
+                >
+                  Pilih File Backup (.db) dari Penyimpanan HP
+                </button>
+              )}
               <input
                 className="input"
-                placeholder="C:\...\siomay_uhuy_backup_xxxx.db"
+                placeholder="Path file .db (otomatis terisi setelah pilih file)"
                 value={restorePath}
                 onChange={(e) => setRestorePath(e.target.value)}
               />
               <button
                 type="button"
-                className="btn btn-secondary btn-full"
-                disabled={busy}
+                className="btn btn-primary btn-full"
+                disabled={busy || !restorePath.trim()}
                 onClick={handleRestore}
               >
                 Pulihkan dari File Backup
               </button>
+            </div>
+
+            <div className="card stack">
+              <div className="section-header">
+                <h2 className="section-title">PIN Pengaman Aksi Sensitif (Opsional)</h2>
+                <span
+                  className={`pill ${
+                    settings?.has_admin_pin ? "pill-success" : "pill-subtle"
+                  }`}
+                >
+                  {settings?.has_admin_pin ? "Aktif" : "Nonaktif"}
+                </span>
+              </div>
+              <p className="muted" style={{ margin: 0 }}>
+                Melindungi akses Pengaturan & Batalkan Shift dengan PIN 4 angka. Layar Kasir tetap bebas login agar cepat melayani pembeli.
+              </p>
+              <div className="row" style={{ flexWrap: "nowrap" }}>
+                <input
+                  className="input num"
+                  style={{ flex: 1 }}
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  placeholder={
+                    settings?.has_admin_pin ? "Ganti PIN 4 angka baru" : "Buat PIN 4 angka"
+                  }
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value.replace(/\D/g, "").slice(0, 4))}
+                />
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={savingPin || pinInput.length !== 4}
+                  onClick={handleSavePin}
+                >
+                  Simpan PIN
+                </button>
+              </div>
+              {settings?.has_admin_pin && (
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  disabled={savingPin}
+                  onClick={handleDisablePin}
+                >
+                  Matikan PIN Pengaman
+                </button>
+              )}
             </div>
 
             <div className="card stack">

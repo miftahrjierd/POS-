@@ -20,6 +20,8 @@ import type {
 interface KeuanganScreenProps {
   refreshTick: number;
   onOpenAddExpense: () => void;
+  onEditExpense: (expense: Expense) => void;
+  onChanged: () => Promise<void>;
   notify: (msg: string, isError?: boolean) => void;
 }
 
@@ -50,6 +52,8 @@ export const EXPENSE_CATEGORIES: {
 export const KeuanganScreen: React.FC<KeuanganScreenProps> = ({
   refreshTick,
   onOpenAddExpense,
+  onEditExpense,
+  onChanged,
   notify,
 }) => {
   const [periodMode, setPeriodMode] = useState<PeriodMode>("TODAY");
@@ -360,7 +364,7 @@ export const KeuanganScreen: React.FC<KeuanganScreenProps> = ({
         ) : (
           <div className="stack-sm">
             {expenses.map((ex) => (
-              <div key={ex.id} className="subcard stack-sm" style={{ gap: 4 }}>
+              <div key={ex.id} className="subcard stack-sm" style={{ gap: 6 }}>
                 <div className="row">
                   <strong className="row-main">{ex.description}</strong>
                   <strong className="num" style={{ color: "var(--status-danger)" }}>
@@ -379,6 +383,30 @@ export const KeuanganScreen: React.FC<KeuanganScreenProps> = ({
                     {ex.paid_from_cash_drawer ? "Kas Laci" : "Luar Laci"}
                   </span>
                 </div>
+                <div className="row-wrap" style={{ gap: 6 }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => onEditExpense(ex)}
+                  >
+                    Ubah
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    onClick={async () => {
+                      try {
+                        await api.deleteExpense(ex.id);
+                        notify(`Belanja "${ex.description}" dihapus`);
+                        await onChanged();
+                      } catch (err) {
+                        notify(String(err), true);
+                      }
+                    }}
+                  >
+                    Hapus
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -393,21 +421,31 @@ export const KeuanganScreen: React.FC<KeuanganScreenProps> = ({
    Focused Screen 4.3: Catat Belanja / Uang Keluar (Clean Full-Width Cards)
    ============================================================================ */
 interface CatatBelanjaScreenProps {
+  initialExpense?: Expense | null;
   onBack: () => void;
   onSaved: () => Promise<void>;
   notify: (msg: string, isError?: boolean) => void;
 }
 
 export const CatatBelanjaScreen: React.FC<CatatBelanjaScreenProps> = ({
+  initialExpense = null,
   onBack,
   onSaved,
   notify,
 }) => {
-  const [expDate, setExpDate] = useState<string>(todayIso());
-  const [expAmount, setExpAmount] = useState<string>("");
-  const [expCategory, setExpCategory] = useState<ExpenseCategory>("BAHAN_PRODUKSI");
-  const [expDesc, setExpDesc] = useState<string>("");
-  const [expFromDrawer, setExpFromDrawer] = useState<boolean>(false);
+  const [expDate, setExpDate] = useState<string>(
+    initialExpense?.expense_date ?? todayIso()
+  );
+  const [expAmount, setExpAmount] = useState<string>(
+    initialExpense ? String(initialExpense.amount) : ""
+  );
+  const [expCategory, setExpCategory] = useState<ExpenseCategory>(
+    (initialExpense?.category as ExpenseCategory) ?? "BAHAN_PRODUKSI"
+  );
+  const [expDesc, setExpDesc] = useState<string>(initialExpense?.description ?? "");
+  const [expFromDrawer, setExpFromDrawer] = useState<boolean>(
+    initialExpense?.paid_from_cash_drawer ?? false
+  );
   const [savingExp, setSavingExp] = useState<boolean>(false);
 
   const handleSaveExpense = async () => {
@@ -423,14 +461,20 @@ export const CatatBelanjaScreen: React.FC<CatatBelanjaScreenProps> = ({
 
     setSavingExp(true);
     try {
-      await api.recordExpense({
+      const payload = {
         expense_date: expDate,
         category: expCategory,
         description: expDesc.trim(),
         amount: amt,
         paid_from_cash_drawer: expFromDrawer,
-      });
-      notify("Catatan belanja berhasil disimpan");
+      };
+      if (initialExpense) {
+        await api.updateExpense(initialExpense.id, payload);
+        notify("Catatan belanja berhasil diperbarui");
+      } else {
+        await api.recordExpense(payload);
+        notify("Catatan belanja berhasil disimpan");
+      }
       await onSaved();
     } catch (err) {
       notify(String(err), true);
@@ -447,7 +491,9 @@ export const CatatBelanjaScreen: React.FC<CatatBelanjaScreenProps> = ({
             <IconBack />
           </button>
           <div style={{ minWidth: 0 }}>
-            <h1 className="topbar-title">Catat Belanja / Keluar</h1>
+            <h1 className="topbar-title">
+              {initialExpense ? "Ubah Catatan Belanja" : "Catat Belanja / Keluar"}
+            </h1>
             <div className="topbar-subtitle">Bisa dicatat kapan saja walau lapak tutup</div>
           </div>
         </div>

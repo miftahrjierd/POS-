@@ -288,6 +288,9 @@ pub struct AppSettings {
     pub sync_server_url: Option<String>,
     pub cash_presets: Vec<i64>,
     pub low_stock_threshold: i64,
+    pub default_opening_stocks: std::collections::HashMap<String, i64>,
+    pub default_opening_supplies: std::collections::HashMap<String, f64>,
+    pub has_admin_pin: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

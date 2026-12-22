@@ -71,8 +71,12 @@ impl PosDb {
     }
 
     pub fn upsert_product(&mut self, input: UpsertProductInput) -> PosResult<Product> {
-        if input.name.trim().is_empty() {
+        let name = input.name.trim();
+        if name.is_empty() {
             return Err(PosError::InvalidInput("Nama menu tidak boleh kosong".into()));
+        }
+        if name.chars().count() > 80 {
+            return Err(PosError::InvalidInput("Nama menu maksimal 80 karakter".into()));
         }
         if input.price < 0 {
             return Err(PosError::InvalidInput("Harga tidak boleh negatif".into()));
@@ -287,6 +291,28 @@ impl PosDb {
             .map(|v| v.clamp(0, 999))
             .unwrap_or(5);
 
+        let default_opening_stocks = get("default_opening_stocks")?
+            .and_then(|raw| serde_json::from_str::<HashMap<String, i64>>(&raw).ok())
+            .map(|map| {
+                map.into_iter()
+                    .map(|(k, v)| (k, v.max(0)))
+                    .collect::<HashMap<String, i64>>()
+            })
+            .unwrap_or_default();
+
+        let default_opening_supplies = get("default_opening_supplies")?
+            .and_then(|raw| serde_json::from_str::<HashMap<String, f64>>(&raw).ok())
+            .map(|map| {
+                map.into_iter()
+                    .filter(|(_, v)| v.is_finite() && *v >= 0.0)
+                    .collect::<HashMap<String, f64>>()
+            })
+            .unwrap_or_default();
+
+        let has_admin_pin = get("admin_pin_hash")?
+            .map(|v| !v.trim().is_empty())
+            .unwrap_or(false);
+
         Ok(AppSettings {
             shop_name: get("shop_name")?.unwrap_or_else(|| "Siomay Uhuy".to_string()),
             theme_mode: get("theme_mode")?.unwrap_or_else(|| "DAY".to_string()),
@@ -296,17 +322,81 @@ impl PosDb {
             sync_server_url: get("sync_server_url")?,
             cash_presets,
             low_stock_threshold,
+            default_opening_stocks,
+            default_opening_supplies,
+            has_admin_pin,
         })
     }
 
     pub fn set_setting(&mut self, key: &str, value: &str) -> PosResult<()> {
+        let k = key.trim();
+        if k.is_empty() || k.len() > 64 {
+            return Err(PosError::InvalidInput("Kunci pengaturan tidak valid".into()));
+        }
+        let max_len = if matches!(k, "logo_image_path" | "qris_image_path") {
+            4 * 1024 * 1024 // 4 MB max base64 image
+        } else {
+            16 * 1024 // 16 KB max text/JSON setting
+        };
+        if value.len() > max_len {
+            return Err(PosError::InvalidInput("Nilai pengaturan melebihi batas ukuran".into()));
+        }
         let now = now_iso();
         self.conn.execute(
             "INSERT INTO app_settings (key, value, updated_at) VALUES (?1, ?2, ?3)
              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
-            params![key, value, now],
+            params![k, value, now],
         )?;
         Ok(())
+    }
+
+    pub fn set_admin_pin(&mut self, new_pin: Option<&str>) -> PosResult<()> {
+        let now = now_iso();
+        match new_pin {
+            None | Some("") => {
+                self.conn.execute(
+                    "DELETE FROM app_settings WHERE key = 'admin_pin_hash'",
+                    [],
+                )?;
+                Ok(())
+            }
+            Some(pin) => {
+                let trimmed = pin.trim();
+                if trimmed.len() != 4 || !trimmed.chars().all(|c| c.is_ascii_digit()) {
+                    return Err(PosError::InvalidInput(
+                        "PIN pengaman harus tepat 4 angka (0-9)".into(),
+                    ));
+                }
+                let salt = new_id();
+                let digest = sha256_hex(format!("{salt}:{trimmed}").as_bytes());
+                let stored = format!("{salt}${digest}");
+                self.conn.execute(
+                    "INSERT INTO app_settings (key, value, updated_at) VALUES ('admin_pin_hash', ?1, ?2)
+                     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+                    params![stored, now],
+                )?;
+                Ok(())
+            }
+        }
+    }
+
+    pub fn verify_admin_pin(&self, pin: &str) -> PosResult<bool> {
+        let stored: Option<String> = self
+            .conn
+            .query_row(
+                "SELECT value FROM app_settings WHERE key = 'admin_pin_hash'",
+                [],
+                |r| r.get(0),
+            )
+            .optional()?;
+        let Some(stored) = stored else {
+            return Ok(true);
+        };
+        let Some((salt, expected_hex)) = stored.split_once('$') else {
+            return Ok(false);
+        };
+        let candidate = sha256_hex(format!("{salt}:{}", pin.trim()).as_bytes());
+        Ok(constant_time_eq(candidate.as_bytes(), expected_hex.as_bytes()))
     }
 
     // =========================================================================
@@ -1084,6 +1174,9 @@ impl PosDb {
         if input.amount <= 0 {
             return Err(PosError::InvalidInput("Nominal belanja harus > 0".into()));
         }
+        if input.description.trim().chars().count() > 200 {
+            return Err(PosError::InvalidInput("Keterangan belanja maksimal 200 karakter".into()));
+        }
         if !matches!(
             input.category.as_str(),
             "BAHAN_PRODUKSI" | "STOK_AWET" | "OPERASIONAL"
@@ -1122,6 +1215,80 @@ impl PosDb {
             paid_from_cash_drawer: input.paid_from_cash_drawer,
             created_at: now,
         })
+    }
+
+    pub fn update_expense(&mut self, id: &str, input: RecordExpenseInput) -> PosResult<Expense> {
+        if input.amount <= 0 {
+            return Err(PosError::InvalidInput("Nominal belanja harus > 0".into()));
+        }
+        let desc = input.description.trim();
+        if desc.is_empty() {
+            return Err(PosError::InvalidInput("Keterangan belanja wajib diisi".into()));
+        }
+        if desc.chars().count() > 200 {
+            return Err(PosError::InvalidInput("Keterangan belanja maksimal 200 karakter".into()));
+        }
+        if !matches!(
+            input.category.as_str(),
+            "BAHAN_PRODUKSI" | "STOK_AWET" | "OPERASIONAL"
+        ) {
+            return Err(PosError::InvalidInput(
+                "Kategori belanja harus BAHAN_PRODUKSI, STOK_AWET, atau OPERASIONAL".into(),
+            ));
+        }
+        let now = now_iso();
+        let from_drawer = if input.paid_from_cash_drawer { 1 } else { 0 };
+        let changed = self.conn.execute(
+            "UPDATE expenses
+             SET expense_date = ?1, category = ?2, description = ?3, amount = ?4,
+                 paid_from_cash_drawer = ?5, updated_at = ?6, synced_at = NULL
+             WHERE id = ?7 AND deleted_at IS NULL",
+            params![
+                input.expense_date,
+                input.category,
+                desc,
+                input.amount,
+                from_drawer,
+                now,
+                id
+            ],
+        )?;
+        if changed == 0 {
+            return Err(PosError::NotFound(format!("Catatan belanja {id}")));
+        }
+        self.conn
+            .query_row(
+                "SELECT id, session_id, expense_date, category, description, amount, paid_from_cash_drawer, created_at
+                 FROM expenses WHERE id = ?1",
+                params![id],
+                |r| {
+                    Ok(Expense {
+                        id: r.get(0)?,
+                        session_id: r.get(1)?,
+                        expense_date: r.get(2)?,
+                        category: r.get(3)?,
+                        description: r.get(4)?,
+                        amount: r.get(5)?,
+                        paid_from_cash_drawer: r.get::<_, i64>(6)? != 0,
+                        created_at: r.get(7)?,
+                    })
+                },
+            )
+            .optional()?
+            .ok_or_else(|| PosError::NotFound(format!("Catatan belanja {id}")))
+    }
+
+    pub fn delete_expense(&mut self, id: &str) -> PosResult<()> {
+        let now = now_iso();
+        let changed = self.conn.execute(
+            "UPDATE expenses SET deleted_at = ?1, updated_at = ?1, synced_at = NULL
+             WHERE id = ?2 AND deleted_at IS NULL",
+            params![now, id],
+        )?;
+        if changed == 0 {
+            return Err(PosError::NotFound(format!("Catatan belanja {id}")));
+        }
+        Ok(())
     }
 
     pub fn list_expenses(&self, start_date: &str, end_date: &str) -> PosResult<Vec<Expense>> {
@@ -1539,6 +1706,13 @@ impl PosDb {
         if !src.exists() {
             return Err(PosError::NotFound(format!("Berkas backup {}", src.display())));
         }
+        // Validate SQLite magic header ("SQLite format 3\0") before touching active DB
+        let header = std::fs::read(src)?;
+        if header.len() < 16 || &header[..16] != b"SQLite format 3\0" {
+            return Err(PosError::InvalidInput(
+                "Berkas yang dipilih bukan database SQLite (.db) yang valid".into(),
+            ));
+        }
         // Take safety snapshot before replacing if on disk
         if self.db_path != Path::new(":memory:") && self.db_path.exists() {
             let safety_path = self.db_path.with_extension("pre_restore.bak.db");
@@ -1580,7 +1754,7 @@ impl PosDb {
         })?;
         for row in rows {
             let (dt, no, ch, st, pm, sub, disc, tot, cust) = row?;
-            let safe_cust = cust.replace('"', "\"\"");
+            let safe_cust = sanitize_csv_cell(&cust);
             csv.push_str(&format!(
                 "{dt},{no},{ch},{st},{pm},{sub},{disc},{tot},\"{safe_cust}\"\n"
             ));
@@ -1614,6 +1788,88 @@ fn calc_duration_minutes(opened_at: &str, closed_at: Option<&str>) -> i64 {
         .unwrap_or_else(Utc::now);
     let secs = (end - start.with_timezone(&Utc)).num_seconds().max(0);
     secs / 60
+}
+
+fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut diff = 0u8;
+    for (&x, &y) in a.iter().zip(b.iter()) {
+        diff |= x ^ y;
+    }
+    diff == 0
+}
+
+/// Pure-Rust FIPS 180-4 SHA-256 (zero external crate dependency, offline-safe)
+fn sha256_hex(data: &[u8]) -> String {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+    ];
+    let bit_len = (data.len() as u64) * 8;
+    let mut msg = data.to_vec();
+    msg.push(0x80);
+    while (msg.len() % 64) != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bit_len.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([chunk[4 * i], chunk[4 * i + 1], chunk[4 * i + 2], chunk[4 * i + 3]]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = h;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ ((!e) & g);
+            let t1 = hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().map(|v| format!("{v:08x}")).collect()
+}
+
+fn sanitize_csv_cell(raw: &str) -> String {
+    let trimmed = raw.replace('\n', " ");
+    let neutralized = match trimmed.chars().next() {
+        Some('=' | '+' | '-' | '@' | '\t' | '\r') => format!("'{trimmed}"),
+        _ => trimmed,
+    };
+    neutralized.replace('"', "\"\"")
 }
 
 fn format_rupiah(n: i64) -> String {

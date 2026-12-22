@@ -177,6 +177,30 @@ fn record_expense(state: State<'_, AppState>, input: RecordExpenseInput) -> Resu
 }
 
 #[tauri::command]
+fn update_expense(state: State<'_, AppState>, id: String, input: RecordExpenseInput) -> Result<Expense, String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.update_expense(&id, input).map_err(map_err)
+}
+
+#[tauri::command]
+fn delete_expense(state: State<'_, AppState>, id: String) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.delete_expense(&id).map_err(map_err)
+}
+
+#[tauri::command]
+fn set_admin_pin(state: State<'_, AppState>, new_pin: Option<String>) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.set_admin_pin(new_pin.as_deref()).map_err(map_err)
+}
+
+#[tauri::command]
+fn verify_admin_pin(state: State<'_, AppState>, pin: String) -> Result<bool, String> {
+    let db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.verify_admin_pin(&pin).map_err(map_err)
+}
+
+#[tauri::command]
 fn list_expenses(state: State<'_, AppState>, start_date: String, end_date: String) -> Result<Vec<Expense>, String> {
     let db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
     db.list_expenses(&start_date, &end_date).map_err(map_err)
@@ -276,6 +300,10 @@ pub fn run() {
             list_session_transactions,
             format_whatsapp_receipt,
             record_expense,
+            update_expense,
+            delete_expense,
+            set_admin_pin,
+            verify_admin_pin,
             list_expenses,
             get_daily_summary,
             get_period_summary,

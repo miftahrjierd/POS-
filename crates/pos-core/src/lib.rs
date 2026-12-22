@@ -19,7 +19,9 @@ mod tests {
         let products = db.list_products(false).unwrap();
         assert_eq!(products.len(), 6);
         assert_eq!(db.list_presets().unwrap().len(), 3);
-        assert_eq!(db.list_supplies().unwrap().len(), 4);
+        let supplies = db.list_supplies().unwrap();
+        assert_eq!(supplies.len(), 5);
+        assert!(supplies.iter().any(|s| s.id == "bumbu-kacang-1l" && s.unit_volume_ml == 1000));
         assert_eq!(db.get_settings().unwrap().shop_name, "Siomay Uhuy");
 
         // 2. Record flexible expense BEFORE opening stall (at home/market)
@@ -169,5 +171,172 @@ mod tests {
         db.clear_test_data().unwrap();
         assert_eq!(db.list_products(false).unwrap().len(), 6);
         assert_eq!(db.get_db_health().unwrap().total_transactions, 0);
+    }
+
+    #[test]
+    fn security_validation_and_csv_injection_test() {
+        let mut db = PosDb::open_in_memory().expect("open in-memory db");
+
+        // 1. Reject oversized product name (> 80 chars)
+        let long_name = "A".repeat(81);
+        assert!(db
+            .upsert_product(UpsertProductInput {
+                id: None,
+                name: long_name,
+                price: 2000,
+                cost_price: None,
+                sort_order: None,
+                is_active: Some(true),
+            })
+            .is_err());
+
+        // 2. Reject oversized non-image setting (> 16 KB)
+        let huge_val = "x".repeat(20_000);
+        assert!(db.set_setting("shop_name", &huge_val).is_err());
+
+        // 3. Reject oversized expense description (> 200 chars)
+        let long_desc = "B".repeat(201);
+        assert!(db
+            .record_expense(RecordExpenseInput {
+                expense_date: "2026-12-22".into(),
+                category: "OPERASIONAL".into(),
+                description: long_desc,
+                amount: 10_000,
+                paid_from_cash_drawer: false,
+            })
+            .is_err());
+
+        // 4. Neutralize CSV formula injection in customer_name
+        db.open_session(OpenSessionInput {
+            session_date: "2026-12-22".into(),
+            opening_cash: 50_000,
+            stocks: vec![OpenSessionStockInput {
+                product_id: "siomay".into(),
+                initial_qty: 20,
+            }],
+            supplies: vec![],
+            notes: None,
+        })
+        .unwrap();
+
+        db.create_transaction(CreateTransactionInput {
+            channel: "WALK_IN".into(),
+            customer_name: Some("=CMD|' /C calc'!A0".into()),
+            is_pending: false,
+            payment_method: Some("CASH".into()),
+            discount_amount: 0,
+            cash_received: Some(10_000),
+            order_tags: vec![],
+            notes: None,
+            items: vec![CartItemInput {
+                product_id: "siomay".into(),
+                qty: 2,
+            }],
+        })
+        .unwrap();
+
+        let csv = db.export_transactions_csv("2026-12-22", "2026-12-22").unwrap();
+        assert!(csv.contains("\"'=CMD|' /C calc'!A0\""));
+    }
+
+    #[test]
+    fn expense_crud_pin_and_session_lifecycle_test() {
+        let mut db = PosDb::open_in_memory().expect("open in-memory db");
+
+        // 1. Admin PIN hashing & verification (constant-time salted SHA-256)
+        assert!(!db.get_settings().unwrap().has_admin_pin);
+        assert!(db.set_admin_pin(Some("12a4")).is_err()); // non-digit rejected
+        assert!(db.set_admin_pin(Some("123")).is_err()); // < 4 digits rejected
+        db.set_admin_pin(Some("2580")).unwrap();
+        assert!(db.get_settings().unwrap().has_admin_pin);
+        assert!(db.verify_admin_pin("2580").unwrap());
+        assert!(!db.verify_admin_pin("0000").unwrap());
+        db.set_admin_pin(None).unwrap();
+        assert!(!db.get_settings().unwrap().has_admin_pin);
+
+        // 2. Expense update & soft-delete
+        let exp = db
+            .record_expense(RecordExpenseInput {
+                expense_date: "2026-12-22".into(),
+                category: "OPERASIONAL".into(),
+                description: "Bensin salah ketik".into(),
+                amount: 350_000,
+                paid_from_cash_drawer: false,
+            })
+            .unwrap();
+        let updated = db
+            .update_expense(
+                &exp.id,
+                RecordExpenseInput {
+                    expense_date: "2026-12-22".into(),
+                    category: "OPERASIONAL".into(),
+                    description: "Bensin motor".into(),
+                    amount: 35_000,
+                    paid_from_cash_drawer: true,
+                },
+            )
+            .unwrap();
+        assert_eq!(updated.amount, 35_000);
+        assert_eq!(updated.description, "Bensin motor");
+        assert!(updated.paid_from_cash_drawer);
+
+        db.delete_expense(&exp.id).unwrap();
+        assert!(db.list_expenses("2026-12-01", "2026-12-31").unwrap().is_empty());
+
+        // 3. Pending WA -> Mark Paid + Cancel Session + Auto-Close Session
+        db.open_session(OpenSessionInput {
+            session_date: "2026-12-22".into(),
+            opening_cash: 100_000,
+            stocks: vec![OpenSessionStockInput {
+                product_id: "siomay".into(),
+                initial_qty: 30,
+            }],
+            supplies: vec![],
+            notes: None,
+        })
+        .unwrap();
+
+        let pending_tx = db
+            .create_transaction(CreateTransactionInput {
+                channel: "WHATSAPP".into(),
+                customer_name: Some("Bu Sari".into()),
+                is_pending: true,
+                payment_method: None,
+                discount_amount: 0,
+                cash_received: None,
+                order_tags: vec!["Bungkus".into()],
+                notes: None,
+                items: vec![CartItemInput {
+                    product_id: "siomay".into(),
+                    qty: 5,
+                }],
+            })
+            .unwrap();
+        assert_eq!(pending_tx.status, "PENDING");
+
+        let paid_tx = db
+            .mark_transaction_paid(&pending_tx.id, "QRIS", None)
+            .unwrap();
+        assert_eq!(paid_tx.status, "PAID");
+        assert_eq!(paid_tx.payment_method.as_deref(), Some("QRIS"));
+
+        let auto_closed = db
+            .auto_close_session(Some("Auto tutup 22:00".to_string()))
+            .unwrap();
+        assert_eq!(auto_closed.status, "CLOSED");
+        assert!(db.get_active_session().unwrap().is_none());
+
+        // Re-open & cancel session cleanly
+        db.open_session(OpenSessionInput {
+            session_date: "2026-12-23".into(),
+            opening_cash: 100_000,
+            stocks: vec![],
+            supplies: vec![],
+            notes: None,
+        })
+        .unwrap();
+        let cancelled = db.cancel_session(Some("Salah buka".to_string())).unwrap();
+        assert_eq!(cancelled.status, "CANCELLED");
+        assert!(db.get_active_session().unwrap().is_none());
     }
 }

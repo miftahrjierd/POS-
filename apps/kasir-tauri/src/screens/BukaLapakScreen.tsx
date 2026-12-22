@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { IconMinus, IconPlus } from "../components/Icons";
 import { api, formatRupiah, todayIso } from "../lib/api";
-import type { Product, Supply } from "../lib/types";
+import type { AppSettings, Product, Supply } from "../lib/types";
 
 const BOTTLE_LEVELS = [
   { label: "0", value: 0 },
@@ -15,6 +15,7 @@ const BOTTLE_LEVELS = [
 interface BukaLapakScreenProps {
   products: Product[];
   supplies: Supply[];
+  settings: AppSettings | null;
   onOpened: () => Promise<void>;
   notify: (msg: string, isError?: boolean) => void;
 }
@@ -31,6 +32,7 @@ const DEFAULT_STOCK_BY_NAME: Record<string, number> = {
 export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
   products,
   supplies,
+  settings,
   onOpened,
   notify,
 }) => {
@@ -40,14 +42,34 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
   const [carryOverInfo, setCarryOverInfo] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [savingStockDefault, setSavingStockDefault] = useState(false);
 
   useEffect(() => {
+    const saved = settings?.default_opening_stocks ?? {};
     const initStocks: Record<string, number> = {};
     for (const p of products) {
-      initStocks[p.id] = DEFAULT_STOCK_BY_NAME[p.name] ?? 20;
+      if (typeof saved[p.id] === "number" && saved[p.id] >= 0) {
+        initStocks[p.id] = saved[p.id];
+      } else {
+        initStocks[p.id] = DEFAULT_STOCK_BY_NAME[p.name] ?? 20;
+      }
     }
     setStockMap(initStocks);
-  }, [products]);
+  }, [products, settings?.default_opening_stocks]);
+
+  const handleSaveDefaultStocks = async (silent = false) => {
+    setSavingStockDefault(true);
+    try {
+      await api.setSetting("default_opening_stocks", JSON.stringify(stockMap));
+      if (!silent) {
+        notify("Stok bawaan dandang berhasil disimpan sebagai bawaan tetap");
+      }
+    } catch (err) {
+      if (!silent) notify(String(err), true);
+    } finally {
+      setSavingStockDefault(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -56,27 +78,37 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
       .then((map) => {
         if (!active) return;
         setCarryOverInfo(map);
+        const savedSup = settings?.default_opening_supplies ?? {};
         const initOpen: Record<string, number> = {};
         for (const s of supplies) {
           if (s.carry_over && map[s.id] !== undefined) {
             initOpen[s.id] = map[s.id];
+          } else if (typeof savedSup[s.id] === "number" && savedSup[s.id] >= 0) {
+            initOpen[s.id] = savedSup[s.id];
+          } else if (s.unit_volume_ml >= 1000) {
+            initOpen[s.id] = 1;
           } else {
-            initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 3 : 1;
+            initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 2 : 1;
           }
         }
         setSupplyOpenMap(initOpen);
       })
       .catch(() => {
+        const savedSup = settings?.default_opening_supplies ?? {};
         const initOpen: Record<string, number> = {};
         for (const s of supplies) {
-          initOpen[s.id] = s.group_name === "Bumbu Kacang" ? 3 : 1;
+          if (typeof savedSup[s.id] === "number" && savedSup[s.id] >= 0) {
+            initOpen[s.id] = savedSup[s.id];
+          } else {
+            initOpen[s.id] = s.unit_volume_ml >= 1000 ? 1 : s.group_name === "Bumbu Kacang" ? 2 : 1;
+          }
         }
         setSupplyOpenMap(initOpen);
       });
     return () => {
       active = false;
     };
-  }, [supplies]);
+  }, [supplies, settings?.default_opening_supplies]);
 
   const adjustStock = (id: string, delta: number) => {
     setStockMap((prev) => ({
@@ -89,6 +121,15 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
     const cashVal = Number(openingCash.replace(/[^\d]/g, "")) || 0;
     setSubmitting(true);
     try {
+      // Auto-save stok bawaan dandang & botol bumbu non-carry-over for next day
+      await api.setSetting("default_opening_stocks", JSON.stringify(stockMap));
+      const nonCarrySup: Record<string, number> = {};
+      for (const s of supplies) {
+        if (!s.carry_over) {
+          nonCarrySup[s.id] = Math.max(0, Number(supplyOpenMap[s.id] ?? 0));
+        }
+      }
+      await api.setSetting("default_opening_supplies", JSON.stringify(nonCarrySup));
       await api.openSession({
         session_date: todayIso(),
         opening_cash: cashVal,
@@ -151,8 +192,21 @@ export const BukaLapakScreen: React.FC<BukaLapakScreenProps> = ({
       <div className="card">
         <div className="section-header">
           <h2 className="section-title">2. Stok Bawaan Dandang</h2>
-          <span className="pill pill-success num">Total {totalInitialPcs} pcs</span>
+          <div className="row-wrap" style={{ gap: 6 }}>
+            <span className="pill pill-success num">Total {totalInitialPcs} pcs</span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={savingStockDefault}
+              onClick={() => handleSaveDefaultStocks(false)}
+            >
+              {savingStockDefault ? "Menyimpan..." : "Simpan Default"}
+            </button>
+          </div>
         </div>
+        <p className="muted" style={{ margin: "6px 0 10px" }}>
+          Angka yang Anda ubah otomatis tersimpan untuk buka lapak berikutnya.
+        </p>
         <div className="stack">
           {products.map((p) => {
             const qty = stockMap[p.id] ?? 0;

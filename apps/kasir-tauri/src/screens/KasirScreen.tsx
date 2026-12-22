@@ -4,14 +4,25 @@ import { IconMinus, IconPlus, IconTrash } from "../components/Icons";
 import { formatRupiah } from "../lib/api";
 import type { BundlePreset, SessionStockView } from "../lib/types";
 
+export interface HeldOrder {
+  id: string;
+  label: string;
+  cart: Record<string, number>;
+  presetId: string | null;
+}
+
 interface KasirScreenProps {
   stocks: SessionStockView[];
   presets: BundlePreset[];
   cart: Record<string, number>;
   activePresetId: string | null;
+  heldOrders: HeldOrder[];
   lowStockThreshold: number;
   isNightClosingHour: boolean;
   onChangeCart: (next: Record<string, number>, nextPresetId?: string | null) => void;
+  onHoldCart: () => void;
+  onResumeHeldOrder: (id: string) => void;
+  onDiscardHeldOrder: (id: string) => void;
   onProceedPay: () => void;
   onOpenRestock: () => void;
   onOpenCloseSession: () => void;
@@ -23,9 +34,13 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
   presets,
   cart,
   activePresetId,
+  heldOrders,
   lowStockThreshold,
   isNightClosingHour,
   onChangeCart,
+  onHoldCart,
+  onResumeHeldOrder,
+  onDiscardHeldOrder,
   onProceedPay,
   onOpenRestock,
   onOpenCloseSession,
@@ -176,6 +191,39 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
         </div>
       )}
 
+      {/* Held / Parked Orders Strip (Tahan Pesanan / Antri) */}
+      {heldOrders.length > 0 && (
+        <div className="stack-sm">
+          <div className="section-header">
+            <h2 className="section-title">Antrian Ditahan ({heldOrders.length})</h2>
+          </div>
+          <div className="chip-row">
+            {heldOrders.map((ho) => {
+              const pcs = Object.values(ho.cart).reduce((a, b) => a + b, 0);
+              return (
+                <span key={ho.id} className="cash-preset-tag">
+                  <button
+                    type="button"
+                    style={{ fontWeight: 700, fontSize: 12 }}
+                    onClick={() => onResumeHeldOrder(ho.id)}
+                  >
+                    {ho.label} ({pcs} pcs)
+                  </button>
+                  <button
+                    type="button"
+                    className="cash-preset-remove"
+                    onClick={() => onDiscardHeldOrder(ho.id)}
+                    aria-label={`Hapus ${ho.label}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Paket Cepat Section */}
       {activePresets.length > 0 && (
         <div className="stack-sm">
@@ -313,6 +361,15 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
           >
             <IconTrash size={17} />
           </button>
+          <button
+            type="button"
+            className="cart-bar-reset"
+            style={{ width: "auto", padding: "0 11px", fontSize: 12, fontWeight: 700 }}
+            onClick={onHoldCart}
+            aria-label="Tahan pesanan untuk antrian"
+          >
+            Tahan
+          </button>
           <button type="button" className="cart-bar-main" onClick={onProceedPay}>
             <span className="num">{totalQty} item</span>
             <span className="num">Bayar • {formatRupiah(totalAmount)} ›</span>
@@ -361,13 +418,22 @@ export const KasirScreen: React.FC<KasirScreenProps> = ({
             >
               BAYAR SEKARANG
             </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm btn-full"
-              onClick={() => onChangeCart({}, null)}
-            >
-              Kosongkan Keranjang
-            </button>
+            <div className="grid-2">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={onHoldCart}
+              >
+                Tahan Antrian
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onChangeCart({}, null)}
+              >
+                Kosongkan
+              </button>
+            </div>
           </div>
         )}
       </aside>

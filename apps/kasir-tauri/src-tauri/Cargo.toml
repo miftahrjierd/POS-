@@ -1,6 +1,6 @@
 [package]
 name = "siomay-uhuy-app"
-version = "2.3.0"
+version = "2.3.1"
 description = "Sistem Kasir Mandiri Siomay Uhuy (Offline-First)"
 edition = "2021"
 

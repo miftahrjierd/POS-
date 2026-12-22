@@ -338,5 +338,50 @@ mod tests {
         let cancelled = db.cancel_session(Some("Salah buka".to_string())).unwrap();
         assert_eq!(cancelled.status, "CANCELLED");
         assert!(db.get_active_session().unwrap().is_none());
+
+        // 4. Soft-delete Product, Preset, Supply, and delete_setting
+        let prod = db
+            .upsert_product(UpsertProductInput {
+                id: None,
+                name: "Otak-otak Tes".into(),
+                price: 3000,
+                cost_price: Some(1500),
+                sort_order: Some(99),
+                is_active: Some(true),
+            })
+            .unwrap();
+        db.delete_product(&prod.id).unwrap();
+        assert!(!db.list_products(true).unwrap().iter().any(|p| p.id == prod.id));
+
+        let preset = db
+            .save_preset(BundlePreset {
+                id: "".into(),
+                name: "Paket Tes".into(),
+                target_price: 25000,
+                items: vec![],
+                sort_order: 99,
+                is_active: true,
+            })
+            .unwrap();
+        db.delete_preset(&preset.id).unwrap();
+        assert!(!db.list_presets().unwrap().iter().any(|p| p.id == preset.id));
+
+        let sup = db
+            .upsert_supply(UpsertSupplyInput {
+                id: None,
+                group_name: "Pelengkap".into(),
+                label: "Botol Tes".into(),
+                unit_volume_ml: 500,
+                carry_over: false,
+                is_active: Some(true),
+            })
+            .unwrap();
+        db.delete_supply(&sup.id).unwrap();
+        assert!(!db.list_supplies().unwrap().iter().any(|s| s.id == sup.id));
+
+        db.set_setting("qris_image_path", "data:image/png;base64,AAAA").unwrap();
+        assert!(db.get_settings().unwrap().qris_image_path.is_some());
+        db.delete_setting("qris_image_path").unwrap();
+        assert!(db.get_settings().unwrap().qris_image_path.is_none());
     }
 }

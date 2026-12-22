@@ -86,6 +86,9 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
   const [pinInput, setPinInput] = useState("");
   const [savingPin, setSavingPin] = useState(false);
 
+  // 2-tap delete confirmation key (e.g. "prod:id", "preset:id", "sup:id")
+  const [confirmDeleteKey, setConfirmDeleteKey] = useState<string | null>(null);
+
   useEffect(() => {
     window.__onApkUpdateProgress = (pct: number) => {
       setUpdateProgress(pct);
@@ -524,9 +527,17 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
           </button>
           <div style={{ minWidth: 0 }}>
             <h1 className="topbar-title">Pengaturan & Database</h1>
-            <div className="topbar-subtitle">Menu, Paket, Botol, Logo/QRIS, dan Backup</div>
+            <div className="topbar-subtitle">Menu, Paket, Botol, Logo/QRIS, & Update</div>
           </div>
         </div>
+        <button
+          type="button"
+          className="icon-btn accent"
+          onClick={() => setTab("DATABASE")}
+          aria-label="Cek Update Aplikasi"
+        >
+          Update
+        </button>
       </header>
 
       <main className="app-content stack">
@@ -766,11 +777,40 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                     <button
                       type="button"
                       className={`btn btn-sm ${
-                        p.is_active ? "btn-danger" : "btn-success"
+                        p.is_active ? "btn-secondary" : "btn-success"
                       }`}
                       onClick={() => toggleProductActive(p)}
                     >
                       {p.is_active ? "Nonaktif" : "Aktifkan"}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${
+                        confirmDeleteKey === `prod:${p.id}`
+                          ? "btn-danger-solid"
+                          : "btn-danger"
+                      }`}
+                      onClick={async () => {
+                        const key = `prod:${p.id}`;
+                        if (confirmDeleteKey !== key) {
+                          setConfirmDeleteKey(key);
+                          return;
+                        }
+                        try {
+                          await api.deleteProduct(p.id);
+                          setConfirmDeleteKey(null);
+                          if (editProdId === p.id) {
+                            setEditProdId(null);
+                            setProdName("");
+                          }
+                          await Promise.all([loadAll(), onChanged()]);
+                          notify(`Menu "${p.name}" dihapus`);
+                        } catch (err) {
+                          notify(String(err), true);
+                        }
+                      }}
+                    >
+                      {confirmDeleteKey === `prod:${p.id}` ? "Yakin?" : "Hapus"}
                     </button>
                   </div>
                 </div>
@@ -821,9 +861,36 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
               <div key={preset.id} className="card stack-sm">
                 <div className="row">
                   <strong className="row-main">{preset.name}</strong>
-                  <span className="pill pill-success num">
-                    Target {formatRupiah(preset.target_price)}
-                  </span>
+                  <div className="row-wrap" style={{ gap: 6 }}>
+                    <span className="pill pill-success num">
+                      Target {formatRupiah(preset.target_price)}
+                    </span>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${
+                        confirmDeleteKey === `preset:${preset.id}`
+                          ? "btn-danger-solid"
+                          : "btn-danger"
+                      }`}
+                      onClick={async () => {
+                        const key = `preset:${preset.id}`;
+                        if (confirmDeleteKey !== key) {
+                          setConfirmDeleteKey(key);
+                          return;
+                        }
+                        try {
+                          await api.deletePreset(preset.id);
+                          setConfirmDeleteKey(null);
+                          await Promise.all([loadAll(), onChanged()]);
+                          notify(`Paket "${preset.name}" dihapus`);
+                        } catch (err) {
+                          notify(String(err), true);
+                        }
+                      }}
+                    >
+                      {confirmDeleteKey === `preset:${preset.id}` ? "Yakin?" : "Hapus"}
+                    </button>
+                  </div>
                 </div>
                 {products
                   .filter((p) => p.is_active)
@@ -951,19 +1018,50 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                       {s.carry_over ? "Carry-over aktif" : "Harian"}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => {
-                      setEditSupId(s.id);
-                      setSupGroup(s.group_name);
-                      setSupLabel(s.label);
-                      setSupMl(String(s.unit_volume_ml));
-                      setSupCarry(s.carry_over);
-                    }}
-                  >
-                    Ubah
-                  </button>
+                  <div className="row-wrap" style={{ gap: 6 }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        setEditSupId(s.id);
+                        setSupGroup(s.group_name);
+                        setSupLabel(s.label);
+                        setSupMl(String(s.unit_volume_ml));
+                        setSupCarry(s.carry_over);
+                      }}
+                    >
+                      Ubah
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${
+                        confirmDeleteKey === `sup:${s.id}`
+                          ? "btn-danger-solid"
+                          : "btn-danger"
+                      }`}
+                      onClick={async () => {
+                        const key = `sup:${s.id}`;
+                        if (confirmDeleteKey !== key) {
+                          setConfirmDeleteKey(key);
+                          return;
+                        }
+                        try {
+                          await api.deleteSupply(s.id);
+                          setConfirmDeleteKey(null);
+                          if (editSupId === s.id) {
+                            setEditSupId(null);
+                            setSupLabel("");
+                          }
+                          await Promise.all([loadAll(), onChanged()]);
+                          notify(`Botol "${s.label}" dihapus`);
+                        } catch (err) {
+                          notify(String(err), true);
+                        }
+                      }}
+                    >
+                      {confirmDeleteKey === `sup:${s.id}` ? "Yakin?" : "Hapus"}
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1016,6 +1114,23 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                 accept="image/*"
                 onChange={handleImageUpload("logo_image_path")}
               />
+              {settings?.logo_image_path && (
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={async () => {
+                    try {
+                      await api.deleteSetting("logo_image_path");
+                      await onChanged();
+                      notify("Logo kustom dihapus (kembali ke logo bawaan)");
+                    } catch (err) {
+                      notify(String(err), true);
+                    }
+                  }}
+                >
+                  Hapus Logo Kustom
+                </button>
+              )}
             </div>
 
             <div className="card stack">
@@ -1040,6 +1155,23 @@ export const PengaturanScreen: React.FC<PengaturanScreenProps> = ({
                 accept="image/*"
                 onChange={handleImageUpload("qris_image_path")}
               />
+              {settings?.qris_image_path && (
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={async () => {
+                    try {
+                      await api.deleteSetting("qris_image_path");
+                      await onChanged();
+                      notify("Foto QRIS dihapus");
+                    } catch (err) {
+                      notify(String(err), true);
+                    }
+                  }}
+                >
+                  Hapus Foto QRIS
+                </button>
+              )}
             </div>
           </div>
         )}

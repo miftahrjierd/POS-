@@ -2,15 +2,18 @@
 
 Aplikasi kasir mandiri **offline-first** berbasis **Tauri v2 + Rust + SQLite lokal + React/TypeScript** yang dirancang khusus untuk operasional **lapak motor Siomay Ikan Tenggiri** (buka lapak di lokasi, jualan sampai habis, tanpa ketergantungan internet).
 
-- **Versi Terbaru:** `v2.3.0`
+- **Versi Terbaru:** `v2.3.1`
 - **APK Rilis:** [GitHub Releases](https://github.com/miftahrjierd/POS-/releases/latest)
 - **Target Utama:** Android HP (`aarch64`, 390×844) & responsif Tablet (`>= 700px`)
 
 ---
 
-## Pembaruan Terbaru (`v2.3.0`)
+## Pembaruan Terbaru (`v2.3.1`)
 
-### Fitur Operasional & UX
+- **Tombol Hapus Lengkap di Pengaturan:** Kini bisa hapus **Menu**, **Paket Campur**, **Botol Bumbu**, serta **Hapus Logo Kustom** & **Hapus Foto QRIS** dengan konfirmasi 2× ketuk (*soft-delete* aman, riwayat nota lama tetap utuh).
+- **Tombol Pintas `Update` di Header Pengaturan:** Langsung terlihat di pojok kanan atas layar Pengaturan tanpa perlu menggeser tab ke kanan.
+
+### Fitur Utama (`v2.3.0`)
 - **Update Otomatis dari Dalam Aplikasi (Tanpa Install Ulang):** Buka **Keuangan → Pengaturan → Database & Update → Cek Update Sekarang**. Unduh APK langsung dari GitHub Releases dan update timpa tanpa menghapus data SQLite.
 - **Tab & Tombol Khusus QRIS (1 Ketuk):** Navigasi bawah 5 tab (`Kasir | Stok | [QRIS] | Riwayat | Keuangan`). Saat tab QRIS dibuka, layar otomatis tetap menyala (*keep screen on*) dan kecerahan naik sementara agar mudah discan pembeli.
 - **Tahan Pesanan / Antrian (Hold Order):** Ketuk tombol **Tahan** di keranjang untuk menyimpan pesanan Pembeli A sementara, layani Pembeli B, lalu lanjutkan lagi Pembeli A dengan 1 ketuk.

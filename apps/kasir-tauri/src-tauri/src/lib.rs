@@ -28,6 +28,12 @@ fn upsert_product(state: State<'_, AppState>, input: UpsertProductInput) -> Resu
 }
 
 #[tauri::command]
+fn delete_product(state: State<'_, AppState>, id: String) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.delete_product(&id).map_err(map_err)
+}
+
+#[tauri::command]
 fn list_presets(state: State<'_, AppState>) -> Result<Vec<BundlePreset>, String> {
     let db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
     db.list_presets().map_err(map_err)
@@ -37,6 +43,12 @@ fn list_presets(state: State<'_, AppState>) -> Result<Vec<BundlePreset>, String>
 fn save_preset(state: State<'_, AppState>, preset: BundlePreset) -> Result<BundlePreset, String> {
     let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
     db.save_preset(preset).map_err(map_err)
+}
+
+#[tauri::command]
+fn delete_preset(state: State<'_, AppState>, id: String) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.delete_preset(&id).map_err(map_err)
 }
 
 #[tauri::command]
@@ -52,6 +64,12 @@ fn upsert_supply(state: State<'_, AppState>, input: UpsertSupplyInput) -> Result
 }
 
 #[tauri::command]
+fn delete_supply(state: State<'_, AppState>, id: String) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.delete_supply(&id).map_err(map_err)
+}
+
+#[tauri::command]
 fn get_settings(state: State<'_, AppState>) -> Result<AppSettings, String> {
     let db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
     db.get_settings().map_err(map_err)
@@ -61,6 +79,12 @@ fn get_settings(state: State<'_, AppState>) -> Result<AppSettings, String> {
 fn set_setting(state: State<'_, AppState>, key: String, value: String) -> Result<(), String> {
     let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
     db.set_setting(&key, &value).map_err(map_err)
+}
+
+#[tauri::command]
+fn delete_setting(state: State<'_, AppState>, key: String) -> Result<(), String> {
+    let mut db = state.db.lock().map_err(|_| "DB lock error".to_string())?;
+    db.delete_setting(&key).map_err(map_err)
 }
 
 #[tauri::command]
@@ -277,12 +301,16 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_products,
             upsert_product,
+            delete_product,
             list_presets,
             save_preset,
+            delete_preset,
             list_supplies,
             upsert_supply,
+            delete_supply,
             get_settings,
             set_setting,
+            delete_setting,
             get_active_session,
             get_carry_over_suggestions,
             open_session,

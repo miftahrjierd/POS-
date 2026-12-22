@@ -31,20 +31,28 @@ export const api = {
   upsertProduct: (input: UpsertProductInput) =>
     invoke<Product>("upsert_product", { input }),
 
+  deleteProduct: (id: string) => invoke<void>("delete_product", { id }),
+
   listPresets: () => invoke<BundlePreset[]>("list_presets"),
 
   savePreset: (preset: BundlePreset) =>
     invoke<BundlePreset>("save_preset", { preset }),
+
+  deletePreset: (id: string) => invoke<void>("delete_preset", { id }),
 
   listSupplies: () => invoke<Supply[]>("list_supplies"),
 
   upsertSupply: (input: UpsertSupplyInput) =>
     invoke<Supply>("upsert_supply", { input }),
 
+  deleteSupply: (id: string) => invoke<void>("delete_supply", { id }),
+
   getSettings: () => invoke<AppSettings>("get_settings"),
 
   setSetting: (key: string, value: string) =>
     invoke<void>("set_setting", { key, value }),
+
+  deleteSetting: (key: string) => invoke<void>("delete_setting", { key }),
 
   getActiveSession: () => invoke<DailySession | null>("get_active_session"),
 

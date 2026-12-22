@@ -122,6 +122,19 @@ impl PosDb {
         self.get_product(&id)
     }
 
+    pub fn delete_product(&mut self, id: &str) -> PosResult<()> {
+        let now = now_iso();
+        let changed = self.conn.execute(
+            "UPDATE products SET deleted_at = ?1, is_active = 0, updated_at = ?1, synced_at = NULL
+             WHERE id = ?2 AND deleted_at IS NULL",
+            params![now, id],
+        )?;
+        if changed == 0 {
+            return Err(PosError::NotFound(format!("Menu {id}")));
+        }
+        Ok(())
+    }
+
     fn get_product(&self, id: &str) -> PosResult<Product> {
         self.conn
             .query_row(
@@ -202,6 +215,19 @@ impl PosDb {
         Ok(BundlePreset { id, ..preset })
     }
 
+    pub fn delete_preset(&mut self, id: &str) -> PosResult<()> {
+        let now = now_iso();
+        let changed = self.conn.execute(
+            "UPDATE bundle_presets SET deleted_at = ?1, is_active = 0, updated_at = ?1, synced_at = NULL
+             WHERE id = ?2 AND deleted_at IS NULL",
+            params![now, id],
+        )?;
+        if changed == 0 {
+            return Err(PosError::NotFound(format!("Paket {id}")));
+        }
+        Ok(())
+    }
+
     pub fn list_supplies(&self) -> PosResult<Vec<Supply>> {
         let mut stmt = self.conn.prepare(
             "SELECT id, group_name, label, unit_volume_ml, carry_over, is_active
@@ -261,6 +287,19 @@ impl PosDb {
             carry_over: input.carry_over,
             is_active: active != 0,
         })
+    }
+
+    pub fn delete_supply(&mut self, id: &str) -> PosResult<()> {
+        let now = now_iso();
+        let changed = self.conn.execute(
+            "UPDATE supplies SET deleted_at = ?1, is_active = 0, updated_at = ?1, synced_at = NULL
+             WHERE id = ?2 AND deleted_at IS NULL",
+            params![now, id],
+        )?;
+        if changed == 0 {
+            return Err(PosError::NotFound(format!("Botol {id}")));
+        }
+        Ok(())
     }
 
     pub fn get_settings(&self) -> PosResult<AppSettings> {
@@ -347,6 +386,16 @@ impl PosDb {
              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
             params![k, value, now],
         )?;
+        Ok(())
+    }
+
+    pub fn delete_setting(&mut self, key: &str) -> PosResult<()> {
+        let k = key.trim();
+        if k.is_empty() || k.len() > 64 {
+            return Err(PosError::InvalidInput("Kunci pengaturan tidak valid".into()));
+        }
+        self.conn
+            .execute("DELETE FROM app_settings WHERE key = ?1", params![k])?;
         Ok(())
     }
 
